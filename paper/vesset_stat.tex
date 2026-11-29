@@ -493,8 +493,8 @@ where $b_j^+ = \#\{r : S_j^{(m,r)} \geq O_j\}$ and $b_j^- = \#\{r : S_j^{(m,r)} 
 following the $(b+1)/(B+1)$ convention \citep{davison1997,phipson2010}. The same
 convention is used everywhere (tables, figures, algorithm). Two-sided tests are used
 because departures in either direction are informative for these rules. Across the five
-marginal tests the family-wise error rate is controlled by Holm's step-down procedure,
-which is valid under arbitrary dependence.
+marginal tests the family-wise error rate is controlled by Holm's step-down procedure
+\citep{holm1979}, which is valid under arbitrary dependence.
 
 The \textbf{joint test} uses the Mahalanobis distance of $\mathbf{O}$ from the simulated
 null mean,
@@ -729,8 +729,10 @@ their multisets rather than of their orderings (Supporting Information, Section~
 joint $\HW$ test is non-significant in the low, middle and high terciles of within-woman
 SD ($p = .37$, $.79$ and $.25$), and the women who produce the most events are those the
 null expects to: the rank correlation between a woman's observed and expected event
-totals is $0.61$, no woman departs from her own null after correction (1 of 118 with
-two-sided $p < .05$, against about 6 expected), and the share of all events held by the
+totals is $0.61$, the number of women with a per-woman two-sided $p < .05$ matches its
+null expectation (1 of 118 against 1.18; 13 women cannot reach that level), no woman
+departs from her own null after correction, a check of little power at these follow-up
+lengths, and the share of all events held by the
 six most productive women (observed $.24$, null mean $.21$, $p = .11$) is at its null
 level.
 
@@ -1035,7 +1037,7 @@ the null covariance implied by the definitions; Haflaga dominates under the glob
 because its null SD is smallest. Hotelling's $T^2$ shares the form but assumes
 multivariate normality of the count vector, which fails for counts as small as 18; the
 Monte Carlo reference distribution avoids this. A max-$T$ statistic (the largest
-$|z_j|$, referred to its own Monte Carlo distribution) would be less sensitive to
+$|z_j|$, referred to its own Monte Carlo distribution; \citealp{westfall1993}) would be less sensitive to
 simultaneous displacement of several components; in these data it leads to the same
 conclusions ($4.50$, $4.39$ and $2.07$ under $\HG$, $\HI$ and $\HW$; $p < .001$,
 $< .001$ and $.17$). Using the same replicates to estimate $\hat\Sigma$

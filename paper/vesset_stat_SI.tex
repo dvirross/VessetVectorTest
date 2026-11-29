@@ -210,7 +210,7 @@ Dilug-in-Dilug (unadjusted $0.269$) and $0.239$ for Haflaga $\times$ Week-Dilug
 only among women in the same follow-up quintile (strata of 24, 8, 31, 27 and 28 women)
 preserves each rate's dependence on $n_i$ while breaking the association between
 patterns; the resulting two-sided $p$-values are $.0046$ for Haflaga $\times$
-Dilug-in-Dilug (unrestricted $.0036$) and $.0097$ for Haflaga $\times$ Week-Dilug
+Dilug-in-Dilug (unrestricted $.0038$) and $.0097$ for Haflaga $\times$ Week-Dilug
 (unrestricted $.0113$). The exploratory conclusions are therefore not an artefact of
 unequal follow-up. These checks are reported as robustness diagnostics for an
 exploratory analysis, not as an additional primary result.
@@ -724,8 +724,10 @@ events across women was compared with the null through the share of events held 
 $k$ most productive women \emph{of each replicate}, the Gini coefficient of per-woman
 totals, and the number of women with no event (Table~\ref{tab:si-conc}). In both
 cohorts the women who produce the most events are those whose multisets predict the
-most (rank correlation $0.61$ and $0.70$), no woman departs from her own null after
-multiplicity correction, and every concentration statistic lies at its null level. The
+most (rank correlation $0.61$ and $0.70$), the number of women with per-woman $p < .05$
+matches its null expectation (1 against 1.18 and 1 against 1.44), no woman departs from
+her own null after multiplicity correction --- a check with little power when most women contribute
+fewer than 15 cycles --- and every concentration statistic lies at its null level. The
 concentration of events in a minority of regular women, which the global nulls register
 as excess, is therefore what $\HW$ predicts woman by woman from the multisets alone.
 
@@ -761,7 +763,10 @@ Utah      & most regular tercile  & 90 & 741 & 0.52--1.77 & 2.00 & $.55$ & $.80$
 \caption{Per-woman concentration of events under $\HW$. Overlap: women in both the top-$k$
   by observed events and the top-$k$ by $\HW$ expected events. Shares are of all events;
   the null value is the mean over replicates of the share held by the top-$k$ women of that
-  replicate; $p$ two-sided Monte Carlo.}
+  replicate; $p$ two-sided Monte Carlo. Null expectation of the number of women with
+  $p < .05$: sum over women of the probability, under her own discrete $\HW$ replicate
+  distribution, that her total reaches $p < .05$ (not $0.05$ times the number of women,
+  because with as few as five cycles many women's totals cannot reach that level).}
 \label{tab:si-conc}
 \smallskip
 \small
@@ -771,7 +776,8 @@ Utah      & most regular tercile  & 90 & 741 & 0.52--1.77 & 2.00 & $.55$ & $.80$
 \midrule
 Spearman $r_s$, observed vs expected per-woman total & $0.61$ & $0.70$ \\
 Overlap of top-5 / top-10 / top-20 sets & 4 / 7 / 12 & 3 / 4 / 8 \\
-Women with per-woman two-sided $p < .05$ (expected) & 1 (5.9) & 1 (13.5) \\
+Women with per-woman two-sided $p < .05$ (null expectation) & 1 (1.18) & 1 (1.44) \\
+Women who cannot reach $p < .05$ under their own null & 13 & 114 \\
 Smallest Holm / Benjamini--Hochberg adjusted $p$ & 1.00 / 1.00 & 1.00 / 1.00 \\
 Per-woman $z$: mean (SD) & $-0.23$ (0.89) & $0.02$ (0.94) \\
 Share of events, top 6 women: observed vs null ($p$) & .238 vs .208 ($.11$) & .106 vs .110 ($.74$) \\
