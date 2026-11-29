@@ -279,14 +279,14 @@ Section~\ref{sec:joint} and the Supporting Information (Section~S3).
 Two relationships follow from the definitions and are relevant to how the counts should
 be tested jointly.
 
-\paragraph{Haflaga at a Week-Dilug anchor $\subseteq$ Week-Dilug (deterministic
-containment).}
-Week-Dilug requires two consecutive equal intervals at a value in $\mathcal{W}'$; a
-Haflaga sequence at such a value requires three. Every Haflaga sequence at a Week-Dilug
-anchor therefore generates a Week-Dilug event in its first two cycles. This is
-set-theoretic inclusion, not a stochastic association: in the data, the 3 Haflaga
-sequences at an anchor value (all at $H = 30$) contribute directly to the Week-Dilug
-count of 18, all of whose events are at $H = 30$.
+\paragraph{Haflaga at a Week or Week-Dilug anchor $\subseteq$ Week or Week-Dilug
+(deterministic containment).}
+Week and Week-Dilug require two consecutive equal intervals at a value in $\mathcal{W}$
+or $\mathcal{W}'$; a Haflaga sequence at such a value requires three. Every Haflaga
+sequence at an anchor therefore generates a Week or Week-Dilug event in its first two
+cycles. This is set-theoretic inclusion, not a stochastic association: in the data, the
+3 Haflaga sequences at $H = 30$ contribute directly to the Week-Dilug count of 18, all of
+whose events are at $H = 30$, and the 6 at $H = 29$ to the Week count of 32.
 
 \paragraph{Haflaga and Dilug-in-Dilug (algebraic proximity).}
 When the second difference $|d|$ of a Dilug-in-Dilug sequence is 1, its first
@@ -490,8 +490,12 @@ two-sided Monte Carlo $p$-value
   \label{eq:ptwo}
 \end{equation}
 where $b_j^+ = \#\{r : S_j^{(m,r)} \geq O_j\}$ and $b_j^- = \#\{r : S_j^{(m,r)} \leq O_j\}$,
-following the $(b+1)/(B+1)$ convention \citep{davison1997,phipson2010}. The same
-convention is used everywhere (tables, figures, algorithm). Two-sided tests are used
+following the $(b+1)/(B+1)$ convention \citep{davison1997,phipson2010}, which gives a valid
+test under the two permutation nulls and, because $\HI$ samples from a distribution
+estimated from the data, an approximately valid one under $\HI$. The same
+convention is used everywhere (tables, figures, algorithm). All replicates use seed 17;
+the Monte Carlo error of the reported $p$-values is small (for the $\HW$ Dilug-in-Dilug
+$p = .038$, 95\% Monte Carlo interval $.036$--$.041$). Two-sided tests are used
 because departures in either direction are informative for these rules. Across the five
 marginal tests the family-wise error rate is controlled by Holm's step-down procedure
 \citep{holm1979}, which is valid under arbitrary dependence.
@@ -550,7 +554,8 @@ Three questions were addressed by simulation, all using the counting code and te
 procedures of the main analysis (Algorithm~\ref{alg:sim}).
 
 \paragraph{Size.} For each null, fresh pseudo-observed datasets ($10{,}000$) were drawn
-from the null and analysed against an independent reference batch of $20{,}000$
+from the null generator applied to the observed data (so size is assessed conditionally
+on the observed values) and analysed against an independent reference batch of $20{,}000$
 replicates. We report the rejection rate at $\alpha = .05$ of each two-sided marginal
 test, of the Holm family (any rejection), and of the joint test in its plug-in form
 (reference $\DM$ distribution and $\hat\Sigma$ from the same batch, as in the main
@@ -719,8 +724,8 @@ total number of events lies below its $\HW$ expectation (164 against 193.2, $p =
 deficit that did not recur in the replication cohort (Supporting Information, Section~S7).
 
 Conditioning on each woman's multiset preserves a feature the global nulls erase: women
-with narrow cycle-length multisets generate many exact repetitions under \emph{any}
-ordering of their values. The shift between nulls is accordingly large: for Haflaga the
+with narrow cycle-length multisets generate many exact repetitions under most
+orderings of their values. The shift between nulls is accordingly large: for Haflaga the
 $\HG$ null is centred at 11.3 and the $\HW$ null at 31.8, above the observed 26 (a
 within-woman bootstrap, which resamples with replacement, would centre it at 54.5;
 Section~\ref{sec:nullmodels}). Further checks, computed from the per-woman replicate
@@ -977,7 +982,7 @@ occurred produced no detectable excess of rule-defined events --- for these exac
 statistics, against random reorderings, at the sensitivity documented in
 Section~\ref{sec:simresults}. The simplest account consistent with both is
 between-woman heterogeneity in regularity: women with narrow cycle-length distributions
-generate many exact repetitions under any ordering, and the global nulls, which pool
+generate many exact repetitions under random reordering, and the global nulls, which pool
 across women, treat this as excess. This account is supported by the data, most directly
 by the per-woman checks of Section~\ref{sec:within}, in which the women who produce the
 most events are those whose multisets predict the most under $\HW$; it is not uniquely
@@ -987,7 +992,7 @@ distribution of these counts unchanged cannot be excluded.
 The replication sharpens this account. Writing $z_j^{(G)} = (\bar S_j^{(W)} -
 \bar S_j^{(G)})/\sigma_j^{(G)} + (O_j - \bar S_j^{(W)})/\sigma_j^{(G)}$ with the null
 means and SDs of Section~\ref{sec:inference}, the first term (the heterogeneity gap) for
-Haflaga is similar in the two cohorts (6.28 in Marquette, 6.76 in Utah) while the second
+Haflaga is similar in the two cohorts (6.29 in Marquette, 6.75 in Utah) while the second
 (the within-woman residual) is $-1.79$ and $+1.57$ respectively: the larger
 global displacement in the Utah cohort arises because its counts sit at, rather than
 below, their within-woman expectations, and from its larger sample; the within-woman null
@@ -1048,8 +1053,8 @@ regard the statistic as a routine adaptation of permutation MANOVA-type tests
 
 \subsection{Implications}
 
-All implications are hypotheses for future study; none is tested here. A woman with an
-established Haflaga has a within-woman SD averaging about 1.5 days in this dataset, which is
+All implications are hypotheses for future study; none is tested here. Women with an
+established Haflaga have within-woman SDs averaging about 1.5 days in this dataset, which is
 the situation in which calendar-based fertility awareness is most reliable
 \citep{bortot2010}; whether the halachic marker adds to statistical cycle-length
 prediction is the subject of a companion forecasting study \citep{ross_planned}. For

@@ -221,6 +221,30 @@ out["pairwise_binary"] = binp
 print("\nPairwise binary (chi2 perm):")
 for q in binp[:4]: print(f"  {q['pair']:<32} chi2={q['chi2']:.2f} p_perm={q['p_perm']:.4f} Holm={q['p_holm']:.3f} Fisher={q['p_fisher']:.4f}")
 
+# Monte Carlo error of the two-sided marginal p-values: binomial SE of the smaller tail fraction, doubled
+mc = {}
+for m, arr in nulls.items():
+    tail = np.array([min(np.count_nonzero(arr[:, j] >= obs[j]), np.count_nonzero(arr[:, j] <= obs[j])) / B for j in range(5)])
+    se = 2 * np.sqrt(tail * (1 - tail) / B)
+    mc[m] = dict(p_two=out[m]["p_two"], mc_se=se.round(5).tolist(),
+                 mc_95=[[round(max(0.0, min(1.0, 2 * t) - 1.96 * e), 4), round(min(1.0, 2 * t + 1.96 * e), 4)] for t, e in zip(tail, se)])
+out["mc_error"] = mc
+print("\nMonte Carlo 95% intervals of two-sided p (H_W):", dict(zip(PATTERN_LABELS, mc["W"]["mc_95"])))
+
+# decomposition z_G = (mu_W - mu_G)/sd_G + (O - mu_W)/sd_G for both cohorts (SI Table S11)
+dec = {}
+for coh, f in [("Marquette", os.path.join(ROOT, "results", "null_replicates.npz")),
+               ("Utah", os.path.join(ROOT, "external_replication", "results", "null_replicates.npz"))]:
+    if not os.path.exists(f):
+        continue
+    Rc = np.load(f); oc = Rc["observed"].astype(float); Gc = Rc["perm"].astype(float); Wc = Rc["within"].astype(float)
+    mG, sG, mW = Gc.mean(0), Gc.std(0, ddof=1), Wc.mean(0)
+    gap, res = (mW - mG) / sG, (oc - mW) / sG
+    dec[coh] = dict(gap=gap.round(2).tolist(), residual=res.round(2).tolist(), z_G=(gap + res).round(2).tolist(),
+                    gap_4dp=gap.round(4).tolist(), residual_4dp=res.round(4).tolist())
+    print(f"Decomposition {coh}: gap {dec[coh]['gap']}  residual {dec[coh]['residual']}  z_G {dec[coh]['z_G']}")
+out["decomposition_zG"] = dec
+
 with open(os.path.join(ROOT, "results", "summary.json"), "w") as fh:
     json.dump(out, fh, indent=1)
 print("\nWrote results/summary.json")
