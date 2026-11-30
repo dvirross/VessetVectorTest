@@ -253,14 +253,15 @@ here are:
     the same weekday; in these data $\mathcal{W} \cap [19, 55] = \{22, 29, 36, 43,
     50\}$. Degree-0 anchored to weekly values; minimum run 2.
   \item[\textit{Week-Dilug.}] $H_k = H_{k-1} \in \mathcal{W}'$, where
-    $\mathcal{W}' = \{7n + 2 : n \in \mathbb{N}^{+}\} = \{23, 30, 37, \ldots\}$ is the
+    $\mathcal{W}' = \{7n + 2 : n \in \mathbb{N}^{+}\}$ is the
     set of intervals whose cycle length $L = H - 1$ exceeds a whole number of weeks by
     one day, so that each successive onset falls one weekday later, producing an
     arithmetic progression of weekdays --- hence the name (Hebrew \textit{shavu'a
     be-dilug}; \citealp{ross2022phd}). Only the one-weekday progression is recognised in
     the halachic sources; a progression of $k$ weekdays for arbitrary $k$ would make every
     pair of equal intervals a Week-Dilug event and the rule would collapse into a two-cycle
-    Haflaga. In these data every observed Week-Dilug event is at $H = 30$ (29 days, four
+    Haflaga. In these data $\mathcal{W}' \cap [19, 55] = \{23, 30, 37, 44, 51\}$, and every
+    observed Week-Dilug event is at $H = 30$ (29 days, four
     weeks plus one day), the dominant anchor in practice. Degree-0 anchored to weekly
     values; minimum run 2.
 \end{description}
@@ -861,7 +862,7 @@ $\HW$  & .043 & .041 & .043 & .032 & .040 & .036 & .052 (.009) & .051 (.010) \\
 Table~\ref{tab:power} and Figure~\ref{fig:power} give rejection rates of the $\HW$ tests
 for datasets with genuine within-woman ordering (400 datasets per scenario; Monte Carlo
 SE $\leq 0.025$). At $\rho = 0$ and $q = 0$, which are exchangeable within woman, all
-tests reject at nominal rates under these heterogeneous marginals (joint test 5.0\% at
+tests reject at approximately nominal rates (3\%--6\%) under these heterogeneous marginals (joint test 5.0\% at
 $\rho = 0$ and 6.0\% at $q = 0$; SE 1.2\%).
 Autoregressive dependence with $\rho = 0.25$ --- which raises the expected Haflaga count
 by about five events over its conditional null mean --- is detected by the joint test in

@@ -112,3 +112,5 @@ Every disputed statement was checked against the current LaTeX source by line nu
 8. **Abstract opening** — ll. 101–107 — lead with the statistical question. *Text.*
 9. **Citations** — §1 ¶3 or §3.3 — add `edgington2007`, `good2005`. *Literature (entries exist).*
 10. **Provenance** — Data Availability Statement — SHA-256 of the filtered file, numbered inclusion rules, explicit non-regenerability statement; step counts pending author's raw totals. *Text + one checksum.*
+
+> **Correction (2026-11-30):** the values quoted in C1 and in the verdict (unrestricted .0036; stratified .0047) came from an ad hoc check made during triage. The values reproduced by `scripts/postprocess.py` and reported in the SI are unrestricted **.0038** and stratified **.0046** (`results/summary.json`).

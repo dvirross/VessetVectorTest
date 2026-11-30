@@ -39,3 +39,16 @@ None of the Group B findings was rejected. Item 6b was a scope clarification: th
 - Main-text words (Introduction–Conclusion): about +110 net (rough diff count, about 6,480 in total). This is still inside the BJ Case Study range documented in CLAUDE.md §10.
 - `ross2022phd` count unchanged (5); `ross2026statistical` unchanged.
 - No conclusion changed. Every number quoted is read from `results/*.json`.
+
+## F. Follow-up round (2026-11-30, skills benchmark findings)
+
+| # | Finding | Status | Detail |
+|---|---|---|---|
+| F1 | Round-2 records cite unrestricted $p = .0036$ as reproduced by `postprocess.py` | **Fixed** (record) | `summary.json` gives .0038 (stratified .0046). A dated correction note was added to row 8 of `bj_round2_changelog.md` and to the end of `bj_round2_triage.md`. The historical text is kept |
+| F2 | §3.1 "Parity was not recorded" | **Left for author** (narrative/factual wording) | False as stated. `data/RawData.csv` / `FilteredData.csv` carry `Numberpreg` (pregnancies) and `Livingkids` for **99 of 118** women (the same 99 with age): median 3 for both, ranges 0–10 and 0–8, nulliparous by `Livingkids` = 0: 29. Proposed: "Number of previous pregnancies is recorded for the same 99 women (median 3, range 0–10; 28 with none)." Alternatively drop the sentence. Note that `Livingkids` is living children, not parity in the strict sense |
+| F3 | Week-Dilug set notation | **Fixed** | $\{7n+2 : n \in \mathbb{N}^+\}$ starts at 9, so "= {23, 30, 37, …}" was wrong. Now parallel to the Week item: "$\mathcal{W}' \cap [19, 55] = \{23, 30, 37, 44, 51\}$" (observed H range 19–55; code `range(2, 1000, 7)`) |
+| F4a | SI S4.6 Utah SD comparison 4.61 (4.47) | **Fixed** | `external_replication/results/summary.json` `sd_comparison`: 4.63 (4.51). The Haflaga group (1.89, 1.37) was already correct |
+| F4b | §4.5 "all tests reject at nominal rates" at ρ = 0, q = 0 | **Fixed** | Table values are .03–.06. Now "approximately nominal rates (3%–6%)", consistent with the size wording |
+| F5 | "about 6 expected" per woman | **Already fixed** in `a7de5b8` | 1.18 expected, 13 unreachable (Utah 1.44, 114) |
+
+Main text and SI recompiled: 0 errors, 0 overfull boxes, 0 undefined references.
