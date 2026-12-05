@@ -141,7 +141,7 @@ draw_main_box(INCL_CY, INCL_BH,
 
 # Exclusion 2
 draw_excl_box(EXCL2_Y, 0.90,
-    'Excluded:\n• 3 women with duplicated records (16 cycles)\n• 38 women with < 5 cycles (87 cycles)\n• 8 duplicated rows of 1 woman',
+    'Excluded:\n• 3 women with duplicated records (16 cycles)\n• 38 women with < 5 cycles (87 cycles)\n• 8 near-identical duplicate rows (1 woman)',
     fontsize=8.5)
 h_excl_arrow(EXCL2_Y)
 

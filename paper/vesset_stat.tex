@@ -159,7 +159,7 @@ the within-woman tests against simulated autoregressive and exact-repetition
 alternatives; truncation, leave-one-woman-out and equal weighting show the conclusions
 are insensitive to unequal follow-up. In an
 independent cohort of 270 women and 2,139 cycles the global excess recurred, as
-heterogeneity alone predicts, and the counts again matched the within-woman null
+heterogeneity alone predicts, and the within-woman null was again not rejected
 ($\DM = 1.22$, $p = .92$). The contrast is consistent with between-woman heterogeneity in regularity generating the
 global excess, and provides no evidence that within-woman ordering produces additional
 rule-defined events; it does not establish the absence of serial dependence.
@@ -207,7 +207,8 @@ From a statistical point of view the question is a case of a general problem: te
 whether counts of deterministically defined patterns in clustered longitudinal sequences
 depart from a null expectation, when (i) subjects contribute sequences of very unequal length
 (here 5--45 cycles), (ii) the counts are integer-valued and small (here 18--61), (iii) the counts are
-dependent by definition (one rule's event set is a subset of another's), and (iv) the
+dependent by definition (some events of one rule necessarily generate events of another;
+Section~\ref{sec:mathdep}), and (iv) the
 same excess can be generated either by heterogeneity between subjects or by ordering
 within subjects. The choice of null is therefore not a technicality. Randomisation tests
 derive their validity from the exchangeability structure they impose
@@ -262,19 +263,19 @@ explicitly and are discussed by later authorities. The five rule types analysed 
     $(H_k - H_{k-1}) - (H_{k-1} - H_{k-2}) = (H_{k-1} - H_{k-2}) - (H_{k-2} - H_{k-3})
     = d \neq 0$. Degree-2 (quadratic); minimum run 4.
   \item[\textit{Week.}] $H_k = H_{k-1} \in \mathcal{W}$, where
-    $\mathcal{W} = \{7n + 1 : n \in \mathbb{N}^{+}\}$ is the set of intervals
+    $\mathcal{W} = \{7w + 1 : w \in \mathbb{N}^{+}\}$ is the set of intervals
     whose cycle length $L = H - 1$ is a multiple of 7, so that successive onsets fall on
     the same weekday; in these data $\mathcal{W} \cap [19, 55] = \{22, 29, 36, 43,
     50\}$. Degree-0 anchored to weekly values; minimum run 2.
   \item[\textit{Week-Dilug.}] $H_k = H_{k-1} \in \mathcal{W}'$, where
-    $\mathcal{W}' = \{7n + 2 : n \in \mathbb{N}^{+}\}$ (in these data 23, 30, 37,
+    $\mathcal{W}' = \{7w + 2 : w \in \mathbb{N}^{+}\}$ (in these data 23, 30, 37,
     \ldots) is the
     set of intervals whose cycle length $L = H - 1$ exceeds a whole number of weeks by
     one day, so that each successive onset falls one weekday later, producing an
     arithmetic progression of weekdays --- hence the name (Hebrew \textit{shavu'a
     be-dilug}; \citealp{ross2022phd}). As in that work, only the one-weekday progression
     is considered; the authorities it cites dispute whether Week-Dilug is established at
-    all. A progression of $k$ weekdays for arbitrary $k$ would make every pair of equal
+    all. A progression of $s$ weekdays for arbitrary $s$ would make every pair of equal
     intervals a Week-Dilug event and the rule would collapse into a two-cycle Haflaga. In these data every observed Week-Dilug event is at $H = 30$ (29 days, four
     weeks plus one day), the dominant anchor in practice. Degree-0 anchored to weekly
     values; minimum run 2.
@@ -283,7 +284,7 @@ explicitly and are discussed by later authorities. The five rule types analysed 
 Haflaga, Dilug and Dilug-in-Dilug follow increasing polynomial order in cycle index;
 Week and Week-Dilug are specialisations of the degree-0 case anchored to calendar
 values. The sixth rule computable from interval lengths alone, \textit{Haflaga Chozer
-Chalila} (a block of at least three intervals repeated exactly three times in
+Chalila} (a block of at least three intervals repeated identically at least three times in
 succession, hence a window of at least nine cycles), had no observed occurrence; it is
 discussed in Section~\ref{sec:data} and evaluated under the three nulls in
 Section~\ref{sec:joint} and the Supporting Information (Section~S3).
@@ -310,8 +311,10 @@ differences change by one day per cycle and the interval sequence is nearly cons
 the data, 16 of 27 Dilug-in-Dilug sequences have $|d| = 1$. This makes positive
 co-occurrence with Haflaga plausible but does not entail it.
 
-A third relation, mutual exclusion of Dilug ($\Delta H \neq 0$) and Week-Dilug
-($\Delta H = 0$) within the same window, implies a weak negative tendency for that pair.
+A third relation, mutual exclusion within the same window of Dilug ($\Delta H \neq 0$) and
+each of Haflaga, Week and Week-Dilug ($\Delta H = 0$), implies a weak negative tendency for
+those pairs; Haflaga and Dilug-in-Dilug likewise cannot occupy the same window, so their
+co-occurrence can arise only from adjacent or separate runs in the same woman.
 The five counts are thus non-independent by construction, which motivates estimating
 their joint null covariance rather than treating them as separate tests.
 
@@ -324,15 +327,18 @@ and hierarchical models for sequential prediction exist \citep{bortot2010}. Quan
 halachic analyses have modelled cycle transitions with Markov chains
 \citep{ross2022markov}, examined the reliability of self-reported cycle data in a
 halachic setting \citep{ross2019reliability}, and analysed abstinence rules
-statistically; none tested pattern frequencies against a randomisation null.
+statistically; none tested pattern frequencies against a randomisation null. Outside the
+halachic setting, \citet{derry2010} compared a cycle-length series with phase-randomised
+surrogates, on a series concatenated across 40 women rather than within each woman.
 
 \citet{ecochard2024} report evidence of an internal circamonthly oscillator using
 multi-cohort data that include a North American cohort collected by Fehring and
 Schneider, two of the investigators of the trial from which the dataset analysed here
 was drawn \citep{fehring2012data,fehring2013}.
 Their Marquette cohort (1,649 cycles, 159 women) and the present sample (1,554 cycles,
-118 women after exclusions) are probably drawn from the same data-collection
-infrastructure and should not be regarded as independent samples; the Utah replication
+118 women after exclusions) very likely derive from the same released records (removing
+duplicated woman--cycle-number rows from the archived file leaves exactly 1,649 cycles from
+159 women) and should not be regarded as independent samples; the Utah replication
 cohort (Section~\ref{sec:extmethods}) comes from the same deposit as their Utah data, so
 both cohorts analysed here lie within their North American dataset. They report
 autocorrelation in cycle lengths at lags 2--4 in their European dataset and at lag 3 only
@@ -362,14 +368,15 @@ this range by the original investigators is not documented in the materials avai
 to us. Three women whose cycle records appeared twice in the archive (16 rows in total,
 each with at most three distinct cycles) were removed, women with fewer than 5 recorded
 cycles were excluded (38 women, 87 cycles), and for one further woman whose eight cycles
-appeared as two near-identical copies (differing in one recorded length) a single copy
-was retained. The analysed sample comprises
+appeared as two near-identical copies (differing in one recorded length) the second copy,
+read as a correction of the first as in the original analysis, was retained. The analysed sample comprises
 \textbf{1,554 cycles from 118 women} ($M = 13.2$ cycles per woman, SD $= 6.1$, range
 5--45). Cycle lengths ranged from 18 to 54 days ($M = 29.3$, SD $= 3.9$, Mdn $= 28.5$,
 skewness $= 1.29$); 9.6\% of cycles were 35 days or longer. The source trial
 (ClinicalTrials.gov NCT00843336) enrolled women aged 18--42 years who reported cycle
 lengths of 21--42 days at entry \citep{fehring2013}; in the analysed sample age is recorded for
-99 of the 118 women and ranges from 21 to 43 years ($M = 31.8$, SD $= 5.4$). Parity was
+99 of the 118 women and ranges from 21 to 43 years ($M = 31.8$, SD $= 5.4$; the archive does not document when
+age was recorded, and one woman is recorded as 43). Parity was
 not recorded. The data come from two charting
 cohorts ($n = 69$ and $49$ women in the filtered sample); cohort membership was not used
 in the analysis. The archived file also carries an undocumented reproductive-category
@@ -381,9 +388,11 @@ convention, giving $M = 30.3$, SD $= 3.9$.
 Because the detectors operate on \emph{consecutive} cycles, we verified that the
 exclusions created no artificial adjacency: only whole women or duplicated rows were
 removed, and every retained woman's \texttt{CycleNumber} runs $1, 2, \ldots, n_i$
-without gaps (asserted in the analysis code). The five-cycle minimum ensures that every retained woman can in
+without gaps (asserted in the analysis code); woman $i = 1, \ldots, N$ ($N = 118$) thus
+contributes the intervals $H_{i,1}, \ldots, H_{i,n_i}$. The five-cycle minimum, carried
+over from the original analysis, ensures that every retained woman can in
 principle produce each of the five pattern types, the longest of which requires four
-consecutive intervals. The filtering script is part of the code release and reproduces
+consecutive intervals (a minimum of four would also suffice). The filtering script is part of the code release and reproduces
 the filtered file exactly from the archived source file (Section~\ref{sec:das}).
 
 Of the six rule types computable from cycle-length data, \textit{Haflaga Chozer
@@ -423,7 +432,8 @@ Figure~\ref{fig:consort} summarises the data flow.
   \includegraphics[width=0.75\textwidth]{fig2_consort_flow}
   \caption{Participant and data flow. Source dataset \citep{fehring2012data}, collected
     in the trial of \citet{fehring2013}; archived file of 159 women and 1,665 cycles;
-    exclusion of women with duplicated cycle records or fewer than 5 cycles; analysed
+    exclusion of women with duplicated cycle records or fewer than 5 cycles, and of one of
+    two near-identical copies of one woman's eight cycles; analysed
     sample of 118 women and 1,554 cycles; five pattern types; three null models, each with
     $B = 50{,}000$ replicates.}
   \label{fig:consort}
@@ -433,7 +443,7 @@ Figure~\ref{fig:consort} summarises the data flow.
 \label{sec:detect}
 
 Counting is performed within each woman's sequence; sequences are never concatenated
-across women, and the woman boundaries $(s_i, f_i)$ are enforced in every counting loop.
+across women, and woman boundaries are enforced in every counting loop.
 Each function counts \emph{distinct maximal contiguous runs} satisfying its rule: a run
 longer than the minimum counts once (four equal intervals are one Haflaga event), and
 a qualifying run that resumes after a discordant cycle counts again. To fix the
@@ -449,10 +459,8 @@ analyses run, with assistance from Claude/Claude Code (Anthropic; Claude Sonnet 
 Claude Fable 5.1 and Claude Opus 5.5); all AI-assisted code was reviewed and tested by the
 author. Both implementations were AI-assisted and share the anchor sets and the data
 loader, so the equivalence test checks run detection and woman boundaries, not the rule
-definitions themselves. The observed count
-vector is
-$\mathbf{O} = (26, 61, 32, 18, 27)$ for (Haflaga, Dilug, Week, Week-Dilug,
-Dilug-in-Dilug). The code, the filtered data, and all Monte Carlo replicates are
+definitions themselves. The observed count vector $\mathbf{O}$ lists the five counts in
+the order (Haflaga, Dilug, Week, Week-Dilug, Dilug-in-Dilug). The code, the filtered data, and all Monte Carlo replicates are
 available at \url{https://github.com/dvirross/VessetVectorTest}.
 
 \subsection{Null Models}
@@ -474,9 +482,10 @@ Three nulls encode three scientific questions (Table~\ref{tab:nullmodels}).
     replacement (indices are permuted, so ties are handled exactly). This is a
     conditional Monte Carlo test \citep{hemerik2018}: it preserves each woman's level of
     regularity and cycle count, destroys within-woman ordering, and tests whether the
-    ordering generates rule-defined events beyond what her own values in random order
-    would. It is not a general test of serial independence: an autocorrelated or trending
-    process that does not produce additional exact events will not reject it.
+    ordering changes the number of rule-defined events, in either direction, relative to
+    her own values in random order. It is not a general test of serial independence: an
+    autocorrelated or trending process that leaves the distribution of these counts
+    unchanged is not expected to reject it.
 \end{description}
 
 \begin{table}[!htbp]
@@ -509,7 +518,7 @@ permutation is the exact conditional test for the stated exchangeability null.
 \label{sec:inference}
 
 For pattern $j$ and null $m$, with $B = 50{,}000$ replicate count vectors
-$\mathbf{S}^{(m,r)}$, we report the null mean $\bar S_j^{(m)}$ and SD $\sigma_j^{(m)}$,
+$\mathbf{S}^{(m,r)}$ (generated with NumPy's default PCG64 generator, seed 17), we report the null mean $\bar S_j^{(m)}$ and SD $\sigma_j^{(m)}$,
 the standardised departure $z_j^{(m)} = (O_j - \bar S_j^{(m)})/\sigma_j^{(m)}$, and the
 two-sided Monte Carlo $p$-value
 \begin{equation}
@@ -518,7 +527,9 @@ two-sided Monte Carlo $p$-value
 \end{equation}
 where $b_j^+ = \#\{r : S_j^{(m,r)} \geq O_j\}$ and $b_j^- = \#\{r : S_j^{(m,r)} \leq O_j\}$,
 following the $(b+1)/(B+1)$ convention \citep{davison1997,phipson2010}. The same
-convention is used everywhere (tables, figures, algorithm). Two-sided tests are used
+convention is used everywhere (tables, figures, algorithm). The Monte Carlo standard error
+of a reported $p$-value is approximately $\sqrt{p(2-p)/B}$ for Eq.~(\ref{eq:ptwo}) and
+$\sqrt{p(1-p)/B}$ for the joint test below, with $p$ the reported value. Two-sided tests are used
 because departures in either direction are informative for these rules. Across the five
 marginal tests the family-wise error rate is controlled by Holm's step-down procedure
 \citep{holm1979}, which is valid under arbitrary dependence.
@@ -532,7 +543,7 @@ null mean,
   \label{eq:mahalanobis}
 \end{equation}
 where $\hat{\boldsymbol{\mu}}^{(m)}$ and $\hat\Sigma^{(m)} = (B-1)^{-1}\sum_r
-(\mathbf{S}^{(m,r)} - \bar{\mathbf{S}}^{(m)})(\mathbf{S}^{(m,r)} - \bar{\mathbf{S}}^{(m)})^\top$
+(\mathbf{S}^{(m,r)} - \hat{\boldsymbol{\mu}}^{(m)})(\mathbf{S}^{(m,r)} - \hat{\boldsymbol{\mu}}^{(m)})^\top$
 are the mean and sample covariance of the null replicates (not of the observations).
 The $p$-value is the fraction of replicates whose own $\DM$, computed with the same
 $\hat{\boldsymbol{\mu}}$ and $\hat\Sigma$, is at least the observed value, again with the
@@ -574,14 +585,20 @@ follow-up-stratified robustness check are given in the Supporting Information
 \label{sec:simdesign}
 
 Three questions were addressed by simulation, all using the counting code and test
-procedures of the main analysis (Algorithm~\ref{alg:sim}).
+procedures of the main analysis (Algorithm~\ref{alg:sim}); random numbers come from NumPy's
+default generator (PCG64) with a fixed seed per cell (size 100--102, power 1000--1003 and
+2000--2003, truncation 300; \texttt{scripts/sim\_validation.py}).
 
 \paragraph{Size.} For each null, fresh pseudo-observed datasets ($10{,}000$) were drawn
 from the null and analysed against an independent reference batch of $20{,}000$
 replicates. We report the rejection rate at $\alpha = .05$ of each two-sided marginal
 test, of the Holm family (any rejection), and of the joint test in its plug-in form
 (reference $\DM$ distribution and $\hat\Sigma$ from the same batch, as in the main
-analysis) and split-batch form.
+analysis) and split-batch form. Because these pseudo-data are produced by the null
+generators from the observed sequences, this part checks the implementation and the
+plug-in covariance; the zero levels of the power families below and the heterogeneity-only
+benchmark (Supporting Information, Section~S8) check size under data-generating processes
+other than the null generators.
 
 \paragraph{Power of the within-woman tests.} Datasets with genuine within-woman
 temporal structure were generated in two families and each analysed with its own
@@ -644,11 +661,11 @@ Information (Section~S4).
 \For{$r = 1$ to $B$}
   \State $\mathbf{S}^{(G,r)} \leftarrow \operatorname{Count}(\operatorname{Permute}(\bigcup_i\{H_{i,k}\}))$
          \Comment{pooled values re-assigned preserving $n_i$}
-  \State $\mathbf{S}^{(M,r)} \leftarrow \operatorname{Count}(\text{i.i.d.\ draws from } \hat F,\ n_i \text{ per woman})$
-  \For{$i = 1$ to $N$} $\mathbf{H}^{(W)}_i \leftarrow \operatorname{Permute}(H_{i,1},\ldots,H_{i,n_i})$ \EndFor
-  \State $\mathbf{S}^{(W,r)} \leftarrow \operatorname{Count}(\mathbf{H}^{(W)})$
+  \State $\mathbf{S}^{(I,r)} \leftarrow \operatorname{Count}(\text{i.i.d.\ draws from } \hat F,\ n_i \text{ per woman})$
+  \For{$i = 1$ to $N$} $\tilde{\mathbf{H}}_i \leftarrow \operatorname{Permute}(H_{i,1},\ldots,H_{i,n_i})$ \EndFor
+  \State $\mathbf{S}^{(W,r)} \leftarrow \operatorname{Count}(\tilde{\mathbf{H}})$
 \EndFor
-\For{$m \in \{G, M, W\}$}
+\For{$m \in \{G, I, W\}$}
   \State $\hat{\boldsymbol\mu}^{(m)} \leftarrow B^{-1}\sum_r \mathbf{S}^{(m,r)}$;\quad
          $\hat\Sigma^{(m)} \leftarrow \operatorname{SampleCov}(\{\mathbf{S}^{(m,r)}\})$
   \For{$j = 1$ to $5$}
@@ -668,11 +685,12 @@ Information (Section~S4).
 \subsection{Global Nulls: Marginal Tests}
 \label{sec:marginal}
 
+The observed count vector is $\mathbf{O} = (26, 61, 32, 18, 27)$.
 Table~\ref{tab:results} gives the marginal results under $\HG$ and $\HI$;
 Figures~\ref{fig:nulldists} and~\ref{fig:zscores} show the null distributions and
 standardised departures. Haflaga is far in the upper tail: 26 observed against a null
 mean of 11.31 ($z = 4.50$); only 4 of 50,000 $\HG$ replicates reached 26 (two-sided
-$p = .0002$; Holm-adjusted $p = .001$). No other pattern is significant. Dilug
+$p = .0002$; Holm-adjusted $p = .001$). No other pattern has Holm-adjusted $p < .05$. Dilug
 ($z = 1.84$, $p = .085$, Holm $p = .34$) is at most hypothesis-generating; Week,
 Week-Dilug and Dilug-in-Dilug lie within their null ranges. The two global nulls agree
 closely (Supporting Information, Figure~S4; largest difference in two-sided $p$-values 0.11, for
@@ -759,7 +777,7 @@ counts lie \emph{below} their conditional null means. The most extreme component
 Dilug-in-Dilug ($z = -2.07$; nominal two-sided $p = .038$, Holm $p = .19$): fewer
 second-order progressions were observed than random reorderings of the same values
 produce. The direction is noted; the mechanism is not identified by these data, and the
-result is exploratory. The joint test is non-significant (Section~\ref{sec:joint}). Post hoc, the
+result is exploratory. The joint test does not reject (Section~\ref{sec:joint}). Post hoc, the
 total number of events lies below its $\HW$ expectation (164 against 193.2, $p = .008$), a
 deficit that did not recur in the replication cohort (Supporting Information, Section~S7).
 
@@ -771,7 +789,7 @@ within-woman bootstrap, which resamples with replacement, would centre it at 54.
 Section~\ref{sec:nullmodels}). Further checks, computed from the per-woman replicate
 counts, indicate that the concentration of events in a minority of women is a property of
 their multisets rather than of their orderings (Supporting Information, Section~S6). The
-joint $\HW$ test is non-significant in the low, middle and high terciles of within-woman
+joint $\HW$ test does not reject in the low, middle and high terciles of within-woman
 SD ($p = .37$, $.79$ and $.25$); split at the median, it gives $p = .20$ in the more
 regular half and $p = .047$ in the less regular half, where a Dilug deficit, not an
 excess, drives it (Holm $p = .033$). The women who produce the most events are those the
@@ -780,7 +798,7 @@ totals is $0.61$, against $0.69$ expected under $\HW$ ($p = .13$), which shows c
 with the null rather than identifying heterogeneity; no woman departs from her own null
 after correction (1 of 118 with two-sided $p < .05$, against 1.2 expected, since 13 women
 cannot reach $p < .05$); and the share of all events held by the six most productive
-women (observed $.24$, null mean $.21$, $p = .11$) is at its null level.
+women (observed $.24$, null mean $.21$, $p = .11$) does not differ detectably from its null.
 
 \begin{figure}[!htbp]
   \centering
@@ -840,9 +858,10 @@ Information, Section~S3).
     null replicates (points) and the observed vector under $\HG$ (top left), $\HI$ (top
     right) and $\HW$ (bottom). All five counts are shown for every replicate: Haflaga,
     Week-Dilug and Dilug-in-Dilug on the axes, Dilug as marker size (size legend in each
-    panel) and Week as marker shade (colour bar). The filled circle is the null mean and
+    panel) and Week as marker shade (colour bar); the size and shade scales are set
+    separately in each panel, and the observed marker encodes Week but not Dilug. The filled circle is the null mean and
     the dashed segment the displacement to the observed vector $(26, 18, 27)$ on the
-    three axes; the $D_E$ and $D_M$ values in the legends and titles are those of the
+    three axes; the $D_E$ (Euclidean length of the displacement, in counts) and $D_M$ values in the legends and titles are those of the
     exploratory three-axis subspace test (Section~\ref{sec:joint}). Primary inference
     uses the five-pattern $\DM$ (Table~\ref{tab:stratified}).}
   \label{fig:joint3panels}
@@ -856,7 +875,7 @@ Table~S1, Figure~S1) is consistent with the relationships of Section~\ref{sec:ma
 of the ten pairs, only Haflaga $\times$ Dilug-in-Dilug survives Holm correction
 ($r_s = 0.27$, permutation $p = .004$, Holm $p = .038$), Haflaga $\times$ Week-Dilug is
 positive as containment requires but does not survive ($r_s = 0.23$, Holm $p = .10$),
-and the remaining eight pairs are null. The binary ever/never version and a permutation
+and none of the remaining eight pairs differs detectably from zero. The binary ever/never version and a permutation
 stratified by follow-up length give the same ordering and essentially the same $p$-values.
 These associations are between women, not within sequences; they say nothing about
 temporal ordering and are compatible with, not evidence for, the proximity argument.
@@ -866,15 +885,16 @@ temporal ordering and are compatible with, not evidence for, the proximity argum
 
 \paragraph{Size.}
 Table~\ref{tab:size} reports empirical rejection rates under each null for 10,000 fresh
-pseudo-observed datasets (Monte Carlo standard error about 0.002 at $\alpha = .05$).
+pseudo-observed datasets (Monte Carlo standard error about 0.002 at $\alpha = .05$ from the
+fresh datasets alone; the shared reference batch adds a further, smaller component).
 Type-I error is controlled at or below the nominal level by the marginal and Holm
 procedures and is approximately nominal for the joint test: the two-sided marginal tests
 reject between 2.8\% and 4.8\% of the time (conservative because the counts are
 discrete), the Holm family between 3.0\% and 3.6\%, and the joint test between 4.6\% and
 5.3\% at $\alpha = .05$ and between 0.7\% and 1.0\% at $\alpha = .01$. The plug-in and
-split-batch versions of the joint test differ by no more than the Monte Carlo standard
-error (Table~\ref{tab:size}), so re-using the replicates for $\hat\Sigma$ has no
-detectable effect at $B \geq 20{,}000$.
+split-batch versions of the joint test differ by at most .003 (Table~\ref{tab:size}), less
+than 1.5 Monte Carlo standard errors of a single rate, so re-using the replicates for
+$\hat\Sigma$ has no detectable effect at the reference size used ($B = 20{,}000$).
 
 \begin{table}[!htbp]
 \centering
@@ -902,15 +922,17 @@ $\HW$  & .043 & .041 & .043 & .032 & .040 & .036 & .052 (.009) & .051 (.010) \\
 Table~\ref{tab:power} and Figure~\ref{fig:power} give rejection rates of the $\HW$ tests
 for datasets with genuine within-woman ordering (400 datasets per scenario; Monte Carlo
 SE $\leq 0.025$). At $\rho = 0$ and $q = 0$, which are exchangeable within woman, all
-tests reject at nominal rates under these heterogeneous marginals (joint test 5.0\% at
+tests reject at rates close to nominal (.03--.06, within about two Monte Carlo SE of .05)
+under these heterogeneous marginals (joint test 5.0\% at
 $\rho = 0$ and 6.0\% at $q = 0$; SE 1.2\%).
 Autoregressive dependence with $\rho = 0.25$ --- which raises the expected Haflaga count
 by about five events over its conditional null mean --- is detected by the joint test in
 53\% of datasets and by the Holm family in 27\%; at $\rho = 0.5$ the joint test rejects
-in 99.8\% and at $\rho = 0.75$ in all 400 datasets. Exact-repetition persistence is detected far more
-readily: when one cycle in ten copies its predecessor ($q = 0.1$) the joint test rejects
+in 99.8\% and at $\rho = 0.75$ in all 400 datasets. Exact-repetition persistence is detected at smaller parameter values, although each step
+adds more events ($\Delta$Haf.\ in Table~\ref{tab:power}): when one cycle in ten copies its predecessor ($q = 0.1$) the joint test rejects
 in 98\% of datasets and the Haflaga marginal test in 96\%; at $q \geq 0.2$ every dataset
-is detected. The Dilug-in-Dilug marginal has no power against persistence (repetition
+is detected. The Dilug-in-Dilug marginal has little power against persistence (at most .17, at
+$q = 0.3$; repetition
 suppresses second-order progressions), and Week and Week-Dilug have the least power
 against weak autoregression ($\rho \leq 0.5$), as expected from their definitions.
 
@@ -920,7 +942,8 @@ against weak autoregression ($\rho \leq 0.5$), as expected from their definition
   temporal-dependence alternatives (400 datasets per scenario, each analysed with its own
   2,000 within-woman permutations). $\Delta$Haf.: mean observed Haflaga count minus its
   mean conditional null expectation. The $\rho = 0$ and $q = 0$ rows are exchangeable
-  within woman and serve as size checks.}
+  within woman and serve as size checks. Rates are rounded half up to two decimals, with a
+  third decimal where rounding would give 1.00.}
 \label{tab:power}
 \smallskip
 \small
@@ -929,14 +952,14 @@ against weak autoregression ($\rho \leq 0.5$), as expected from their definition
 Alternative & Level & $\Delta$Haf. & Haf. & Dilug & Week & W-D & DiD & Holm & Joint \\
 \midrule
 AR(1) $\rho$       & 0    & $-0.1$ & .04 & .05 & .04 & .04 & .04 & .03 & .05 \\
-                   & 0.25 & $+5.1$ & .18 & .24 & .10 & .09 & .18 & .27 & .53 \\
+                   & 0.25 & $+5.1$ & .19 & .24 & .10 & .09 & .18 & .27 & .53 \\
                    & 0.50 & $+13.8$ & .76 & .74 & .35 & .39 & .44 & .89 & .998 \\
                    & 0.75 & $+33.3$ & 1.00 & .97 & .78 & .77 & .73 & 1.00 & 1.00 \\
 \midrule
 Persistence $q$    & 0    & $+0.2$ & .04 & .04 & .04 & .03 & .06 & .05 & .06 \\
                    & 0.1  & $+24.1$ & .96 & .19 & .61 & .54 & .04 & .94 & .98 \\
                    & 0.2  & $+52.7$ & 1.00 & .60 & .96 & .95 & .04 & 1.00 & 1.00 \\
-                   & 0.3  & $+80.4$ & 1.00 & .93 & .99 & .99 & .16 & 1.00 & 1.00 \\
+                   & 0.3  & $+80.4$ & 1.00 & .93 & .99 & .995 & .17 & 1.00 & 1.00 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -947,8 +970,8 @@ Persistence $q$    & 0    & $+0.2$ & .04 & .04 & .04 & .03 & .06 & .05 & .06 \\
   \caption{Rejection rates of the $\HW$ tests at $\alpha = .05$ against within-woman
     AR(1) alternatives (left) and exact-repetition alternatives (right); the leftmost
     point of each panel is a size check. Solid: joint five-pattern $\DM$; dashed: any
-    Holm-corrected marginal; dotted: selected marginal tests. Dash-dotted horizontal line
-    at 0.05.}
+    Holm-corrected marginal; dotted: selected marginal tests; 400 datasets per point (Monte Carlo SE
+    $\leq 0.025$). Dash-dotted horizontal line at 0.05.}
   \label{fig:power}
 \end{figure}
 
@@ -968,7 +991,7 @@ Eleven women with 20 or more cycles contribute 20\% of cycles and 35\% of Haflag
 Spearman correlation between a woman's cycle count and her Haflaga events is 0.28. When
 every woman is truncated to her first 12 cycles (1,289 cycles), the observed counts are
 $(19, 51, 21, 16, 21)$, all $z$ remain negative ($-1.18$, $-0.32$, $-0.89$, $-0.83$,
-$-1.78$), no marginal test approaches significance (smallest two-sided $p = .080$, for
+$-1.78$), no marginal $p$-value falls below .05 (smallest two-sided $p = .080$, for
 Dilug-in-Dilug), and the joint test gives $\DM = 2.52$, $p = .27$. Leaving out any single
 woman moves the joint $\HW$ $p$-value within $.051$--$.207$ (Table~\ref{tab:stratified});
 with four other seeds and the same $B$ the smallest leave-one-out value is $.049$--$.052$,
@@ -992,11 +1015,12 @@ differ significantly (difference in $z$ $-1.99$, $p = .16$). The conclusion is u
 woman out (joint $p$ $.86$--$.97$), truncation to twelve cycles ($\DM = 1.33$, $p = .88$)
 or restriction of the support to 18--54 days ($\DM = 1.20$, $p = .92$), nor by the
 run-selection rule (Supporting Information, Table~S8); empirical size is
-at or below nominal and the power of the $\HW$ tests is comparable to that in the
+at or below nominal for the marginal and Holm procedures and approximately nominal for the
+joint test, and the power of the $\HW$ tests is comparable to that in the
 Marquette data (Supporting Information, Section~S4). The per-woman checks of
-Section~\ref{sec:within} also hold: every regularity stratum is null (joint $p \geq .55$),
+Section~\ref{sec:within} also hold: no regularity stratum rejects $\HW$ (joint $p \geq .55$),
 the rank correlation between observed and expected per-woman totals is $0.70$, and the
-concentration of events among women is at its null level (Section~S6).
+concentration of events among women does not differ detectably from its null (Section~S6).
 
 \begin{table}[!htbp]
 \centering
@@ -1022,8 +1046,8 @@ $\HW$  & 2.97 ($.115$)  & 1.22 ($.916$)  & $+1.13$ \\
 \subsection{What the Contrast Between Nulls Shows}
 
 The same five counts are extreme under population-level exchangeability
-($\DM = 5.07$, $p < .001$) and unremarkable under within-woman exchangeability
-($\DM = 2.97$, $p = .11$). The two global nulls agree, as expected: both assume a
+($\DM = 5.07$, $p < .001$) and not unusual under within-woman exchangeability
+($\DM = 2.97$, $p = .11$; all five counts below their conditional null means). The two global nulls agree, as expected: both assume a
 homogeneous population and differ only in sampling with or without replacement. It says that vesset events are
 concentrated in a way a homogeneous population would not produce. The within-woman result
 says that, conditional on each woman's own cycle-length values, the order in which they
@@ -1054,7 +1078,8 @@ report for North American data including both cohorts is the kind of structure t
 $\HW$ destroys, and the non-rejection here means only that any such structure does not
 translate into extra exact vesset events in this sample (the generic ordering statistics
 below test lag 1 only); in the Utah data the same null, applied to generic ordering statistics,
-detects serial dependence that produces no extra vesset events (Supporting Information,
+detects within-woman ordering structure (serial dependence or drift over follow-up, which
+these statistics do not separate) that produces no extra vesset events (Supporting Information,
 Section~S7). And it does not show that the rules are without anticipatory value:
 whether a woman with three equal consecutive intervals is more likely to repeat the
 interval is a forecasting question, not addressed here.
@@ -1101,7 +1126,8 @@ simultaneous displacement of several components; in these data it leads to the s
 conclusions ($4.50$, $4.39$ and $2.07$ under $\HG$, $\HI$ and $\HW$; $p < .001$,
 $< .001$ and $.17$). Using the same replicates to estimate $\hat\Sigma$
 and to form the reference distribution introduces a finite-$B$ dependence; the
-split-batch results and the size simulation show it is immaterial at $B = 50{,}000$. We
+split-batch results at $B = 50{,}000$ and the size simulation at $B = 20{,}000$ indicate
+that it is immaterial. We
 regard the statistic as a routine adaptation of permutation MANOVA-type tests
 \citep{anderson2001} to rule-defined counts and claim nothing further for it.
 
@@ -1154,11 +1180,12 @@ that depend on dates or the time of day; the Utah deposit records dates but not 
 date-dependent rules were not evaluated there (Supporting Information, Section~S4.7).
 Body-sign patterns (\textit{vesset haguf}) are invisible to cycle-length data. The sixth
 interval-computable rule, Haflaga Chozer Chalila, had no observed occurrence and a
-negligible null expectation (Section~\ref{sec:joint}). The sample consists of non-Jewish, regularly cycling, married
+negligible null expectation (Section~\ref{sec:joint}). The sample consists of regularly cycling, most probably non-Jewish
 NFP users (trial eligibility 18--42 years; \citealp{fehring2013}), a self-selected,
 cycle-aware group who may be more regular than
 the general population; some halachic authorities hold that regularities in this
-population need not transfer to observant Jewish women \citep{ross2022phd}. Both
+population need not transfer to observant Jewish women (Chatam Sofer, Responsa Yoreh
+De'ah 175; Chazon Ish, Yoreh De'ah 99:4; as cited by \citealp[p.~18, n.~17]{ross2022phd}). Both
 cohorts were selected for regular cycles at entry, and follow-up in the Utah cohort is
 short (5--15 cycles per woman). Results should not be generalised without replication in
 the target population.
@@ -1204,7 +1231,7 @@ below their conditional means. Simulation shows type-I error at or below the nom
 level for the marginal and Holm procedures and approximately nominal for the joint test;
 under the simulated alternatives the within-woman tests have high power against
 exact repetition and against AR(1) dependence of moderate strength (joint test about
-50\% at $\rho = 0.25$ and near-certain at $\rho \geq 0.5$, the Holm family less); and truncation,
+50\% at $\rho = 0.25$ and 99.8\% or more at $\rho \geq 0.5$, the Holm family less); and truncation,
 leave-one-woman-out and equal weighting show the conclusions are insensitive to unequal
 follow-up. The results are consistent with
 between-woman heterogeneity in regularity generating the global excess and provide no
@@ -1257,7 +1284,9 @@ post-processing and sensitivity scripts that produce the reported numbers (run i
 a single entry point, \texttt{run\_all.sh}), the notebook and the
 standalone Figure~\ref{fig:consort} script that together produce all figures, and the
 cached Monte Carlo replicates ($B = 50{,}000$ per null) that allow
-all results to be reproduced without re-simulation.
+all results to be reproduced without re-simulation. The analysis used Python 3.13 with
+NumPy 2.5 \citep{harris2020}, pandas 3.1 \citep{mckinney2010} and SciPy 1.18
+\citep{virtanen2020}; exact versions are pinned in \texttt{requirements.txt}.
 
 The preprocessing step is also reproducible. The script
 \texttt{scripts/filter\_raw.py} derives the filtered file from the archived source file
