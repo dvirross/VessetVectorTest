@@ -107,8 +107,8 @@ https://github.com/dvirross/PhD, which `filter_raw.py` re-implements.
 
 `./run_all.sh` runs the whole sequence below from the cached replicates (`./run_all.sh --full`
 also regenerates all Monte Carlo output). The pinned numerical versions in `requirements.txt`
-reproduced `results/summary.json` bit for bit on 2026-12-04 (Python 3.13.18). The code is not yet
-under an open licence (author decision pending); the Marquette data files carry their own
+reproduced `results/summary.json` bit for bit on 2026-12-04 (Python 3.13.18). The code is under the
+MIT License (`LICENSE`); the data files are not, and the Marquette files carry their own
 CC BY-NC-ND 4.0 notice in `data/LICENSE-Marquette-data.md`.
 
 ```bash
