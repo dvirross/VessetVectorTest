@@ -532,7 +532,8 @@ where $b_j^+ = \#\{r : S_j^{(m,r)} \geq O_j\}$ and $b_j^- = \#\{r : S_j^{(m,r)} 
 following the $(b+1)/(B+1)$ convention \citep{davison1997,phipson2010}. The same
 convention is used everywhere (tables, figures, algorithm). The Monte Carlo standard error
 of a reported $p$-value is approximately $\sqrt{p(2-p)/B}$ for Eq.~(\ref{eq:ptwo}) and
-$\sqrt{p(1-p)/B}$ for the joint test below, with $p$ the reported value. Two-sided tests are used
+$\sqrt{p(1-p)/B}$ for the joint test below, with $p$ the reported value (for example, .0014 for the joint
+$\HW$ $p = .115$ and .0012 for the Dilug-in-Dilug $\HW$ $p = .038$). Two-sided tests are used
 because departures in either direction are informative for these rules. Across the five
 marginal tests the family-wise error rate is controlled by Holm's step-down procedure
 \citep{holm1979}, which is valid under arbitrary dependence.
@@ -1016,7 +1017,7 @@ and Dilug-in-Dilug Holm-adjusted $p$ $.010$--$.024$) and $\DM = 10.04$
 $\DM = 1.22$ ($p = .92$; split-batch $1.21$, $.92$). The Dilug-in-Dilug deficit seen in
 the Marquette data is not seen ($z = -0.08$), although the two cohorts' values do not
 differ significantly (difference in $z$ $-1.99$, $p = .16$). The conclusion is unchanged by leaving any
-woman out (joint $p$ $.86$--$.97$), truncation to twelve cycles ($\DM = 1.33$, $p = .88$)
+woman out (joint $p$ $.86$--$.97$), truncation to twelve cycles (which removes only 30 of 2,139 cycles; $\DM = 1.33$, $p = .88$)
 or restriction of the support to 18--54 days ($\DM = 1.20$, $p = .92$), nor by the
 run-selection rule (Supporting Information, Table~S8); empirical size is
 at or below nominal for the marginal and Holm procedures and approximately nominal for the
@@ -1098,7 +1099,8 @@ Section~S8). \emph{Exploratory:} the Dilug marginal ($p = .085$), the
 Dilug-in-Dilug deficit under $\HW$ (Holm $p = .19$), the post hoc total-event deficit
 under $\HW$ ($p = .008$), the generic ordering statistics, the pairwise associations
 (Supporting Information), and the three-pattern subspace. \emph{Robustness:} the multinomial null, the split-batch joint
-test, truncation, and leave-one-woman-out. No analysis was pre-registered; the
+test, truncation, leave-one-woman-out, equal weighting of women, and the max-$T$ statistic
+(Section~\ref{sec:discussion-joint}), the last two computed after the other results were known. No analysis was pre-registered; the
 five-pattern family was fixed after the one further interval-computable rule was found
 to have zero occurrences (Section~\ref{sec:data}).
 
@@ -1119,6 +1121,7 @@ $\mathcal{W}'$ with appreciable support in this sample, and the events include t
 Haflaga sequences at $H = 30$ by containment (Section~\ref{sec:mathdep}).
 
 \subsection{The Joint Statistic}
+\label{sec:discussion-joint}
 
 The quadratic form standardises each component by its null variance and accounts for
 the null covariance implied by the definitions; Haflaga dominates under the global nulls
@@ -1137,8 +1140,8 @@ regard the statistic as a routine adaptation of permutation MANOVA-type tests
 
 \subsection{Implications}
 
-All implications are hypotheses for future study; none is tested here. Women with an
-established Haflaga have within-woman SDs averaging about 1.5 days in this dataset, which is
+All implications are hypotheses for future study; none is tested here. Women with at least
+one Haflaga event have within-woman SDs averaging about 1.5 days in this dataset, which is
 the situation in which calendar-based fertility awareness is most reliable
 \citep{bortot2010}; whether the halachic marker adds to statistical cycle-length
 prediction is the subject of a companion forecasting study \citep{ross_planned}.

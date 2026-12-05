@@ -60,6 +60,7 @@ Usage (from the repository root):
   python scripts/review_followups.py a b c e         # selected blocks; other blocks already in the JSON are kept
   python scripts/review_followups.py g --R 200 --BIN 1000   # reduced power run
   python scripts/review_followups.py h i j           # blocks added after the author-accepted 2026-12-05 review
+  python scripts/review_followups.py k               # Monte Carlo SE of primary p; S6 strata under five seeds
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -412,17 +413,54 @@ def block_j(_c=None, B=B_MAIN):
     return out
 
 
+# ── k ──────────────────────────────────────────────────────────────────────────
+def block_k(c, seeds=(17, 101, 202, 303, 20261204), B=B_MAIN):
+    """(1) Monte Carlo SE of the reported primary p-values (from results/summary.json);
+    (2) H_W joint p within the SD terciles and halves of Section S6 under five seeds (regenerated nulls)."""
+    S = json.load(open(os.path.join(ROOT, "results", "summary.json")))
+    Bs = S["B"]
+    def se_two(p): return float(np.sqrt(p * (2 - p) / Bs))
+    def se_one(p): return float(np.sqrt(p * (1 - p) / Bs))
+    mcse = {"B": Bs, "formula": "two-sided marginal sqrt(p(2-p)/B); joint sqrt(p(1-p)/B)"}
+    for m in ("G", "iid", "W"):
+        mcse[m] = dict(p_two=S[m]["p_two"], se_two=[r4(se_two(x), 5) for x in S[m]["p_two"]],
+                       p_DM=S[m]["p_DM"], se_DM=r4(se_one(S[m]["p_DM"]), 5))
+    with mp.get_context("fork").Pool(min(4, len(seeds))) as pool:
+        runs = dict(pool.map(gen_nulls, seeds))
+    sd, obs_w = c["sd_i"], c["obs_w"]
+    order = np.argsort(sd); terc = np.array_split(order, 3); med = np.median(sd)
+    masks = {}
+    for lab, idx in zip(["most regular tercile", "middle tercile", "least regular tercile"], terc):
+        m = np.zeros(c["n_w"], bool); m[idx] = True; masks[lab] = m
+    masks["below-median SD (more regular)"] = sd <= med
+    masks["above-median SD (less regular)"] = sd > med
+    strata = {}
+    for lab, m in masks.items():
+        o = obs_w[m].sum(0).astype(float); per = {}
+        for s in seeds:
+            r = runs[s][:, m, :].sum(1, dtype=np.int32).astype(float)
+            pm = np.array([two_sided_p(r[:, j], o[j]) for j in range(5)])
+            DM, pj, _, _ = mahalanobis_test(r, o)
+            per[str(s)] = dict(DM=r4(DM, 3), p_DM=r4(pj), min_holm=r4(holm_adjust(pm).min(), 3))
+        pv = [v["p_DM"] for v in per.values()]
+        strata[lab] = dict(n_women=int(m.sum()), per_seed=per, p_DM_range=[min(pv), max(pv)])
+    res = {"mc_se_primary": mcse, "strata_by_seed": strata, "B": B, "seeds": list(seeds)}
+    if 17 in runs:
+        res["seed17_identical_to_cached_npz"] = bool(np.array_equal(runs[17], c["W"]))
+    return res
+
+
 # ── driver ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("blocks", nargs="*", default=list("abcdefghij"))
+    ap.add_argument("blocks", nargs="*", default=list("abcdefghijk"))
     ap.add_argument("--R", type=int, default=400)
     ap.add_argument("--BIN", type=int, default=2000)
     a = ap.parse_args()
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     out["labels"] = PATTERN_LABELS
     t0 = time.time()
-    need = set(a.blocks) & set("abcefhi")
+    need = set(a.blocks) & set("abcefhik")
     cohorts = {k: load_cohort(k) for k in (COHORTS if need & set("abcehi") else ["marquette"])} if need else {}
     for blk in a.blocks:
         if blk in "abce":
@@ -439,6 +477,8 @@ if __name__ == "__main__":
         elif blk in "hi":
             fn, key = {"h": (block_h, "h_long_followup_share"), "i": (block_i, "i_cycles_per_woman")}[blk]
             out[key] = {k: fn(c) for k, c in cohorts.items()}
+        elif blk == "k":
+            out["k_mcse_and_strata_by_seed"] = block_k(cohorts["marquette"])
         elif blk == "j":
             out["j_marquette_preprocessing"] = block_j()
         elif blk == "g":
