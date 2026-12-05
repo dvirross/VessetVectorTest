@@ -1,10 +1,12 @@
 # Biometrical Journal pre-submission review — triage matrix (Stage 1)
 
+> **Historical record (September 2026; banner added 2026-12-05).** Numbers and open items below predate the 2026-09-22 Week-Dilug correction and later revisions and are left unchanged; current values are in `results/summary.json` and the manuscript.
+
 Reviews triaged: **R-Stat** (ChatGPT, referee-style statistical report; recommends reject/desk-reject as Research Article, Case Study possible), **R-Fit** (Gemini, scientific/journal-fit report; major revision, Case Study), **R-Lit** (Perplexity, literature/novelty audit; Case Study). Where a claim in a review was checkable against code or data, it was checked; the verification result is recorded.
 
 Severity: **Critical** = affects validity of a reported number; **Major** = affects interpretation or positioning; **Minor** = clarity/consistency.
 
-| # | Raised by | Issue | Severity | Category | Independent agreement | Assessment (after verification) | Action | Sections |
+| # | Raised by | Issue | Severity | Category | Agreement across reviewers (same manuscript; not independent checks) | Assessment (after verification) | Action | Sections |
 |---|---|---|---|---|---|---|---|---|
 | 1 | R-Stat B1 | Excluded cycles (outside 18–54 d) may create artificial adjacency across gaps; pattern windows could bridge removed cycles | Major → resolved as **Minor** | Validity | No (R-Fit, R-Lit silent) | **Valid concern, empirically not realised.** `data/FilteredData.csv` has `CycleNumber` = 1..n_i contiguous for all 118 women (checked programmatically); no interior cycle was removed, so no window bridges a gap. The manuscript did not state this. Residual gap: the raw→filtered pipeline is not in the repo and the raw archive is not reachable from this environment. | Rewrite (state contiguity explicitly; add assertion to code) + Reproducibility (document that the filtering script is not archived) | 3.1, 3.2, Fig. 2 |
 | 2 | R-Stat B2, R-Stat E | §2.3 states autocorrelation is "preserved" under H_W; permutation destroys serial order | Critical (statement is wrong) | Interpretation | Partly (R-Fit §5 flags the interpretive leap) | **Incorrect statement in manuscript — reviewer is right.** H_W preserves each woman's multiset and length; it destroys ordering and hence any serial dependence. The intended point (autocorrelation that only modulates lengths within the multiset does not inflate the *null*) is different from "preserved". | Rewrite §2.3; define H_W precisely; audit all "no temporal structure" phrasing | 2.3, 3.3, 4.3, 5, 6 |

@@ -260,7 +260,8 @@ def verify_equivalence(H, wid, bounds, n_perm=3000, seed=0):
 
 if __name__ == "__main__":
     import sys, time
-    path = sys.argv[1] if len(sys.argv) > 1 else "data/FilteredData.csv"
+    from pathlib import Path
+    path = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / "data" / "FilteredData.csv")
     H, wid, bounds = load_data(path)
     print(f"{len(bounds)} women, {len(H)} cycles; CycleNumber contiguous for all women.")
     t0 = time.time()

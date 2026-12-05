@@ -19,6 +19,11 @@ Part C  Sensitivity of the H_W analysis to unequal follow-up: each woman is
         truncated to her first 12 recorded cycles.
 
 Writes results/sim_validation.npz and prints a summary.
+
+Usage: python scripts/sim_validation.py [seed_offset]
+  seed_offset (default 0) is added to every seed below; the paper uses 0.
+  The seeds actually used, the NumPy version and the bit generator are stored
+  in the output file.
 """
 import sys, os, time
 import numpy as np
@@ -35,6 +40,11 @@ N_FRESH = 10_000     # fresh pseudo-observed datasets for Part A
 R_ALT = 400          # datasets per alternative scenario (Part B)
 B_IN = 2_000         # within-woman permutations per simulated dataset (Part B)
 ALPHA = 0.05
+# Seeds (centralised; values unchanged from the original hard-coded ones).
+SEEDS_A = {"G": 100, "iid": 101, "W": 102}     # Part A, one stream per null
+SEEDS_B_AR1 = (1000, 1001, 1002, 1003)          # Part B, AR(1) rho = 0, .25, .5, .75
+SEEDS_B_PERSIST = (2000, 2001, 2002, 2003)      # Part B, persistence q = 0, .1, .2, .3
+SEED_C = 300                                    # Part C
 
 H, wid, bounds = load_data(os.path.join(ROOT, "data", "FilteredData.csv"))
 n_w = len(bounds)
@@ -90,6 +100,7 @@ def part_a(null, seed):
     p_plug = (B_REF - np.searchsorted(ref1, dF, side="left") + 1) / (B_REF + 1)
     p_split = (B_REF - np.searchsorted(ref2, dF, side="left") + 1) / (B_REF + 1)
     return dict(null=null, marg_rate=marg_rate, holm_fwer=holm_fwer,
+                p_marg=pm, p_plug=p_plug, p_split=p_split,
                 joint_plug_05=(p_plug <= .05).mean(), joint_plug_01=(p_plug <= .01).mean(),
                 joint_split_05=(p_split <= .05).mean(), joint_split_01=(p_split <= .01).mean(),
                 cond=np.linalg.cond(Sig))
@@ -169,13 +180,16 @@ def part_c(seed, max_cycles=12, B=20_000):
 
 if __name__ == "__main__":
     t0 = time.time()
-    jobs_b = [("ar1", r, 1000 + i) for i, r in enumerate([0.0, 0.25, 0.5, 0.75])] + \
-             [("persist", q, 2000 + i) for i, q in enumerate([0.0, 0.1, 0.2, 0.3])]
+    off = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    seeds_a = {k: v + off for k, v in SEEDS_A.items()}
+    seed_c = SEED_C + off
+    jobs_b = [("ar1", r, s + off) for r, s in zip([0.0, 0.25, 0.5, 0.75], SEEDS_B_AR1)] + \
+             [("persist", q, s + off) for q, s in zip([0.0, 0.1, 0.2, 0.3], SEEDS_B_PERSIST)]
     with Pool(3) as pool:
         res_b_async = pool.map_async(part_b_worker, jobs_b)
-        res_a = [part_a(n, 100 + k) for k, n in enumerate(["G", "iid", "W"])]
+        res_a = [part_a(n, seeds_a[n]) for n in ["G", "iid", "W"]]
         print(f"Part A done {time.time()-t0:.0f}s", flush=True)
-        res_c = part_c(300)
+        res_c = part_c(seed_c)
         print(f"Part C done {time.time()-t0:.0f}s", flush=True)
         res_b = res_b_async.get()
     print(f"Part B done {time.time()-t0:.0f}s", flush=True)
@@ -184,7 +198,11 @@ if __name__ == "__main__":
     np.savez_compressed(os.path.join(ROOT, "results", "sim_validation.npz"),
                         part_a=np.array(res_a, dtype=object), part_b=np.array(res_b, dtype=object),
                         part_c=np.array([res_c], dtype=object), labels=np.array(PATTERN_LABELS),
-                        B_REF=B_REF, N_FRESH=N_FRESH, R_ALT=R_ALT, B_IN=B_IN)
+                        B_REF=B_REF, N_FRESH=N_FRESH, R_ALT=R_ALT, B_IN=B_IN,
+                        seeds_part_a=np.array([seeds_a[n] for n in ["G", "iid", "W"]]),
+                        seeds_part_b=np.array([j[2] for j in jobs_b]), seed_part_c=seed_c,
+                        numpy_version=np.__version__, bit_generator="PCG64",
+                        python_version=sys.version.split()[0])
 
     print("\n=== Part A: empirical size at alpha=.05 ===")
     for r in res_a:

@@ -1,6 +1,6 @@
 # External replication on the Utah Creighton Model cohort — results (2026-09-17)
 
-> **Superseded numbers (2026-09-22).** After this report was written the Week-Dilug rule was generalised from H = 30 to all one-weekday-progression anchors H ≡ 2 (mod 7) = {23, 30, 37, …} and the whole pipeline was rerun. Utah Week-Dilug count 40 → 42 (2 events at H = 37); joint D_M 9.99/9.53/1.20 → 10.04/9.56/1.22 (H_W p .921 → .916). Current numbers: `external_replication/results/comparison.md` and `summary.json`; the manuscript and SI Section S4 are up to date.
+> **Superseded numbers (2026-09-22).** After this report was written the Week-Dilug rule was generalised from H = 30 to all one-weekday-progression anchors H ≡ 2 (mod 7) = {23, 30, 37, …} and the whole pipeline was rerun. Utah Week-Dilug count 40 → 42 (2 events at H = 37); joint D_M 9.99/9.53/1.20 → 10.04/9.56/1.22 (H_W p .921 → .916). Current numbers: `external_replication/results/comparison.md` and `summary.json`; the manuscript and SI Section S4 are up to date. The Section 6 SD comparison also changed (no-pattern women 124 → 122, SD 4.61 (4.47) → 4.63 (4.51)); see SI Section S4.6. The Fehring comparison values in the body (H_W $D_M$ 2.93, p .126; three-pattern 2.68, p .067; leave-one-out .055–.224; truncation 2.49, p .289) also predate the correction; current values are in `results/summary.json` (2.97, p .115; 2.72, p .059; .051–.207) and the manuscript (truncation 2.52, p .27).
 
 > **Update (2026-11-17).** Three later analyses qualify this report; the numbers below are otherwise unchanged. (1) *Framing:* a heterogeneity-only benchmark (SI Section S8; `scripts/heterogeneity_benchmark.py`) shows that the global excess is expected in any cohort with between-woman heterogeneity, so its recurrence here is not independent evidence; what replicates non-trivially is the within-woman non-rejection. The manuscript's abstract and Section 3.6 were reworded accordingly, and Section 7 of this report should be read with that qualification. (2) *Run selection:* the 2026-11-01 preprocessing audit's question is answered by `scripts/all_runs_sensitivity.py` (SI Table S8): the H_W result holds under every alternative run-selection rule (see the addendum at the end). (3) *Ordering:* generic serial statistics detect real within-woman serial structure in this cohort (SI Section S7) that does not translate into vesset events. Details in the addendum.
 
@@ -175,7 +175,7 @@ stay at their conditional null. In the Marquette data all three statistics are n
 draws her intervals i.i.d. from a rounded normal with her own mean and SD (SD ≥ 0.3), so H_W is true and
 H_G false by construction (B = 2,000 per null). Utah: every synthetic cohort rejects H_G (Haflaga z_G
 median 8.15, 95% range 4.84–11.5, minimum 3.01; D_M(G) median 10.9), and H_W is rejected in 5.2%
-(Marquette: z_G median 6.41; H_W rejected in 7.2%, 3.7% with another seed). The observed Utah z_G = 8.33
+(Marquette: z_G median 6.41; H_W rejected in 7.2%). The observed Utah z_G = 8.33
 sits at the centre of its benchmark distribution. The global contrast is therefore expected in any cohort
 with between-woman heterogeneity, and its recurrence in Utah is not independent evidence for the paper's
 account; the non-trivial replication is the H_W non-rejection, with the power limits of Section 5.

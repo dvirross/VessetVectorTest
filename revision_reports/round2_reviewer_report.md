@@ -1,4 +1,7 @@
 # Round 2 Reviewer Report — SMMR Reviewer Simulation
+
+> **Historical record (September 2026; banner added 2026-12-05).** Numbers and open items below predate the 2026-09-22 Week-Dilug correction and later revisions and are left unchanged; current values are in `results/summary.json` and the manuscript.
+
 **Paper**: "Are Halachic Vesset Patterns Overrepresented in Empirical Menstrual Cycle Data? A Permutation Test"  
 **Date**: 2026-09-10  
 **Status**: Second revision review (acting as SMMR Reviewer 2)

@@ -20,7 +20,7 @@ md(r"""
 
 Companion notebook for the manuscript *Null-Model Choice for Rule-Defined Pattern Counts in
 Clustered Longitudinal Sequences: A Case Study of Jewish Halachic Menstrual Anticipation Rules*
-(D. Ross; submitted to *Biometrical Journal* as a Case Study).
+(D. Ross; prepared for submission to *Biometrical Journal* as a Case Study).
 
 All pattern-counting code lives in `../scripts/patterns.py` (vectorised implementation verified
 against a reference loop implementation). Heavy Monte Carlo work is done by scripts and cached:
@@ -29,7 +29,7 @@ against a reference loop implementation). Heavy Monte Carlo work is done by scri
 |---|---|---|
 | `scripts/rerun_nulls.py` | `results/null_replicates.npz` | $B = 50{,}000$ replicate count vectors under $H_G$, $H_{iid}$, $H_W$ (seed 17), plus per-woman $H_W$ counts |
 | `scripts/sim_validation.py` | `results/sim_validation.npz` | size calibration, power vs AR(1)/persistence alternatives, truncation sensitivity |
-| `scripts/postprocess.py` | `results/summary.json` | every number reported in the paper |
+| `scripts/postprocess.py` | `results/summary.json` | the main reported statistics |
 | `scripts/directional_ordering.py` | `results/directional_ordering*.json` | directional and generic ordering statistics under $H_W$ (SI S7) |
 | `scripts/heterogeneity_benchmark.py` | `results/heterogeneity_benchmark.json` | heterogeneity-only synthetic cohorts (SI S8) |
 | `scripts/independent_check.py` | `results/independent_check.json` | re-implementation with no project imports (SI S8) |
@@ -55,6 +55,7 @@ plt.rcParams.update({'figure.dpi': 150, 'font.family': 'serif', 'axes.spines.top
                      'axes.spines.right': False, 'axes.titlesize': 12, 'axes.labelsize': 10, 'font.size': 9})
 FIG = '../paper/figures/'
 os.makedirs(FIG, exist_ok=True)
+fmtp = lambda p: f'{p:.3f}'.lstrip('0')          # p-value labels without a leading zero (.085, as in the text); kept outside $...$ (mathtext spaces '.')
 def save(name):
     plt.savefig(f'{FIG}{name}.pdf', bbox_inches='tight'); plt.savefig(f'{FIG}{name}.png', dpi=150, bbox_inches='tight')
     print(f'saved {name}')
@@ -85,13 +86,13 @@ fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 ax = axes[0]
 ax.hist(L_raw, bins=range(int(L_raw.min()), int(L_raw.max())+2), color=C_PERM, alpha=0.6, edgecolor='white',
         linewidth=0.5, density=True, label='Empirical frequency')
-kde = stats.gaussian_kde(L_raw); xg = np.linspace(L_raw.min()-2, L_raw.max()+2, 400)
+kde = stats.gaussian_kde(L_raw); xg = np.linspace(L_raw.min(), L_raw.max(), 400)   # no density outside the observed 18-54 days
 ax.plot(xg, kde(xg), color=C_OBS, lw=2.5, label='Kernel density estimate')
 ax.axvline(L_raw.mean(), color='#555', lw=1.5, ls='--', label=f'Mean = {L_raw.mean():.1f}')
 ax.axvline(L_raw.median(), color='#888', lw=1.5, ls=':', label=f'Median = {L_raw.median():.1f}')
 ax.set_xlabel('Cycle length $L_k$ (days)'); ax.set_ylabel('Density'); ax.set_title('Cycle length distribution', fontweight='bold')
 ax.legend(fontsize=8.5)
-ax.text(0.97, 0.97, f'$n$ = {len(L_raw):,} cycles\nMean = {L_raw.mean():.2f}  SD = {L_raw.std():.2f}\nSkewness = {L_raw.skew():.2f}  Kurtosis = {L_raw.kurtosis():.2f}',
+ax.text(0.97, 0.97, f'$n$ = {len(L_raw):,} cycles\nMean = {L_raw.mean():.2f}  SD = {L_raw.std():.2f}\nSkewness = {L_raw.skew():.2f}  Excess kurtosis = {L_raw.kurtosis():.2f}',
         transform=ax.transAxes, fontsize=8, va='top', ha='right', bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
 ax2 = axes[1]
 pw_stats = data.groupby('ClientID')['LengthofCycle'].agg(['mean', 'std', 'count'])
@@ -202,7 +203,7 @@ for j, label in enumerate(PATTERN_LABELS):
     ax = axes[j]; o = obs[j]
     lo_v = int(min(perm_arr[:, j].min(), multi_arr[:, j].min())); hi_v = int(max(perm_arr[:, j].max(), multi_arr[:, j].max()))
     xs = np.arange(lo_v, hi_v + 1)
-    for k, (arr, color, nm) in enumerate([(perm_arr, C_PERM, 'perm'), (multi_arr, C_MULTI, 'multi')]):
+    for k, (arr, color, nm) in enumerate([(perm_arr, C_PERM, 'G'), (multi_arr, C_MULTI, 'iid')]):
         pmf = np.array([(arr[:, j] == v).mean() for v in xs])
         mu = arr[:, j].mean()
         tail = xs >= o if o >= mu else xs <= o          # tail on the observed side (the smaller tail)
@@ -210,10 +211,10 @@ for j, label in enumerate(PATTERN_LABELS):
         ax.bar(xs + off, pmf, width=0.4, color=color, alpha=0.55, edgecolor='none')
         ax.bar(xs[tail] + off, pmf[tail], width=0.4, color=color, alpha=1.0, edgecolor='none')
         p2 = two_sided_p(arr[:, j], o)
-        ax.text(0.97, 0.97 - 0.08*k, f'$p_{{\\mathrm{{{nm}}}}} = {p2:.3f}$' if p2 >= .001 else f'$p_{{\\mathrm{{{nm}}}}} < .001$',
+        ax.text(0.97, 0.97 - 0.08*k, f'$p_{{\\mathrm{{{nm}}}}}$ = {fmtp(p2)}' if p2 >= .001 else f'$p_{{\\mathrm{{{nm}}}}}$ < .001',
                 transform=ax.transAxes, ha='right', va='top', fontsize=9, color=color)
     ax.axvline(o, color=C_OBS, lw=2.2, ls='--')
-    ax.set_title(label, fontweight='bold'); ax.set_xlabel('Pattern count (simulated data)'); ax.set_ylabel('Proportion of replicates')
+    ax.set_title(label, fontweight='bold'); ax.set_xlabel('Count'); ax.set_ylabel('Proportion of replicates')
 leg = [Line2D([0], [0], color=C_PERM, lw=6, alpha=0.6, label='Global permutation null ($H_G$)'),
        Line2D([0], [0], color=C_MULTI, lw=6, alpha=0.6, label='Multinomial null ($H_{iid}$)'),
        Line2D([0], [0], color=C_OBS, lw=2.2, ls='--', label='Observed count'),
@@ -250,7 +251,7 @@ for j, label in enumerate(PATTERN_LABELS):
         ax.axhline((arr[:, j] < o).mean(), color=color, lw=0.8, ls=':', alpha=0.7)
     ax.axvline(o, color=C_OBS, lw=2.2, ls=':')
     ax.set_title(label, fontweight='bold'); ax.set_xlabel('Count'); ax.set_ylabel('Cumulative probability'); ax.set_ylim(0, 1)
-leg = [Line2D([0], [0], color=C_PERM, lw=2, label='Global permutation null'), Line2D([0], [0], color=C_MULTI, lw=2, ls='--', label='Multinomial null'),
+leg = [Line2D([0], [0], color=C_PERM, lw=2, label='Global permutation null ($H_G$)'), Line2D([0], [0], color=C_MULTI, lw=2, ls='--', label='Multinomial null ($H_{iid}$)'),
        Line2D([0], [0], color=C_OBS, lw=2.2, ls=':', label='Observed count')]
 axes[5].legend(handles=leg, loc='center', fontsize=11, frameon=False); axes[5].axis('off')
 fig.suptitle('Empirical CDFs of the global null distributions (horizontal dotted = $F(O-1)$)', fontsize=13)
@@ -284,7 +285,7 @@ fig, axes = plt.subplots(1, 3, figsize=(14, 4.5)); fig.subplots_adjust(left=0.06
 for ax, (name, title) in zip(axes, [('H_G', 'Global permutation ($H_G$)'), ('H_iid', 'Multinomial ($H_{iid}$)'), ('H_W', 'Within-woman ($H_W$)')]):
     d = joint[name]; ax.hist(d['dm_null'], bins=60, color=C_PERM, alpha=0.55, edgecolor='none', density=True)
     ax.axvline(d['DM'], color=C_OBS, lw=2, ls='--')
-    p_str = '$p < .001$' if d['p'] < .001 else f"$p = {d['p']:.3f}$"
+    p_str = '$p$ < .001' if d['p'] < .001 else f"$p$ = {fmtp(d['p'])}"
     ax.set_title(f"{title}\n$D_M = {d['DM']:.2f}$, {p_str}", fontsize=10, fontweight='bold')
     ax.set_xlabel('$D_M$ (Mahalanobis distance)'); ax.set_ylabel('Density')
 fig.suptitle('Null distributions of the 5-pattern Mahalanobis distance; dashed = observed', fontsize=11)
@@ -296,18 +297,18 @@ fig, axes = plt.subplots(2, 3, figsize=(15, 9)); axes = axes.flatten()
 for j, label in enumerate(PATTERN_LABELS):
     ax = axes[j]
     for arr, color, ls in [(perm_arr, C_PERM, '-'), (multi_arr, C_MULTI, '--'), (hw_arr, C_STRAT, '-.')]:
-        v = arr[:, j]; kde = stats.gaussian_kde(v); xg = np.linspace(v.min()-2, v.max()+2, 400)
+        v = arr[:, j]; kde = stats.gaussian_kde(v, bw_method=1.0 / v.std(ddof=1)); xg = np.linspace(v.min()-2, v.max()+2, 400)   # bandwidth = 1 count (Scott's ~0.4 drew the integer lattice)
         ax.plot(xg, kde(xg), color=color, lw=2, ls=ls)
     ax.axvline(obs[j], color=C_OBS, lw=2.5, ls=':')
     p_hw = two_sided_p(hw_arr[:, j], obs[j])
-    ax.text(0.97, 0.97, f'$H_W$: $p = {p_hw:.3f}$', transform=ax.transAxes, ha='right', va='top', fontsize=9, color=C_STRAT,
+    ax.text(0.97, 0.97, f'$H_W$: $p$ = {fmtp(p_hw)}', transform=ax.transAxes, ha='right', va='top', fontsize=9, color=C_STRAT,
             bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.7, edgecolor='none'))
-    ax.set_title(label, fontweight='bold'); ax.set_xlabel('Count in simulated data'); ax.set_ylabel('Density (smoothed)')
+    ax.set_title(label, fontweight='bold'); ax.set_xlabel('Count'); ax.set_ylabel('Density (smoothed)')
 leg = [Line2D([0], [0], color=C_PERM, lw=2, ls='-', label='Global permutation ($H_G$)'), Line2D([0], [0], color=C_MULTI, lw=2, ls='--', label='Multinomial ($H_{iid}$)'),
        Line2D([0], [0], color=C_STRAT, lw=2, ls='-.', label='Within-woman permutation ($H_W$)'), Line2D([0], [0], color=C_OBS, lw=2.5, ls=':', label='Observed count')]
 axes[5].legend(handles=leg, loc='center', fontsize=11, frameon=False); axes[5].axis('off')
 fig.suptitle(f"Null distributions under $H_G$, $H_{{iid}}$, $H_W$ vs observed counts\n"
-             f"Joint $D_M$: $H_G$ {joint['H_G']['DM']:.2f} ($p<.001$) | $H_W$ {joint['H_W']['DM']:.2f} ($p={joint['H_W']['p']:.3f}$); "
+             f"Joint $D_M$: $H_G$ {joint['H_G']['DM']:.2f} ($p$ < .001) | $H_W$ {joint['H_W']['DM']:.2f} ($p$ = {fmtp(joint['H_W']['p'])}); "
              f"$H_W$ two-sided marginal $p$ per panel", fontsize=11)
 plt.tight_layout(); save('fig6_stratified_comparison'); plt.show()
 """)
@@ -457,10 +458,15 @@ code(r"""
 # fig8_chisq_heatmap: rate-based Spearman matrix; § analytically predicted pairs; * Holm p < .05
 idx = {l: k for k, l in enumerate(PATTERN_LABELS)}
 predicted = {('Haflaga', 'Dilug-in-Dilug'), ('Haflaga', 'Week-Dilug')}
+# drawn from results/summary.json (scripts/postprocess.py), the single stored copy; the recomputation above is a check
+summ = json.load(open('../results/summary.json'))
 rs_mat = np.zeros((5, 5)); holm_mat = np.ones((5, 5)); pred = np.zeros((5, 5), bool)
-for _, row in sp_df.iterrows():
-    i, j = idx[row.a], idx[row.b]; rs_mat[i, j] = rs_mat[j, i] = row.r_s; holm_mat[i, j] = holm_mat[j, i] = row.p_Holm
-    pred[i, j] = pred[j, i] = (row.a, row.b) in predicted
+for q in summ['pairwise_rate_spearman']:
+    a, b = q['pair'].split(' x ')
+    i, j = idx[a], idx[b]; rs_mat[i, j] = rs_mat[j, i] = q['r']; holm_mat[i, j] = holm_mat[j, i] = q['p_holm']
+    pred[i, j] = pred[j, i] = (a, b) in predicted
+    row = sp_df[(sp_df.a == a) & (sp_df.b == b)].iloc[0]          # recomputed copy must agree at the stored precision
+    assert round(row.r_s, 2) == q['r'] and abs(row.p_perm - q['p_perm']) < 5e-5 and abs(row.p_Holm - q['p_holm']) < 5e-4, q
 fig, ax = plt.subplots(figsize=(7, 6))
 im = ax.imshow(rs_mat, cmap=plt.cm.RdBu_r, vmin=-0.35, vmax=0.35, aspect='auto')
 ax_labels = ['Haflaga', 'Dilug', 'Week', 'Week-\nDilug', 'DiD']
@@ -512,7 +518,7 @@ def panel(ax, arr, label, cmap, color, off):
     handles += [Line2D([0], [0], marker='o', ls='', color=color, alpha=0.5, markersize=np.sqrt(size_of(v)), label=f'Dilug = {v}  (size)') for v in q]
     ax.legend(handles=handles, loc='upper left', fontsize=8, bbox_to_anchor=(-0.05, 1.04), framealpha=0.9)
     ax.set_xlabel('Haflaga count', labelpad=8, fontsize=9); ax.set_ylabel('Week-Dilug count', labelpad=8, fontsize=9); ax.set_zlabel('Dilug-in-Dilug count', labelpad=8, fontsize=9)
-    p_str = '$p < .001$' if p < .001 else f'$p = {p:.3f}$'
+    p_str = '$p$ < .001' if p < .001 else f'$p$ = {fmtp(p)}'
     ax.set_title(f'{label} null    $D_M = {DM:.2f}$,  {p_str}\nAxes: Haflaga / Week-Dilug / Dilug-in-Dilug  ·  Size: Dilug  ·  Shade: Week', fontsize=10, fontweight='bold', pad=16)
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm); sm.set_array([]); fig.colorbar(sm, ax=ax, shrink=0.40, pad=0.10).set_label('Week count (point shade)', fontsize=8)
     ax.view_init(elev=22, azim=-50)

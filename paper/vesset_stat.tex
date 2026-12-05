@@ -370,7 +370,7 @@ each with at most three distinct cycles) were removed, women with fewer than 5 r
 cycles were excluded (38 women, 87 cycles), and for one further woman whose eight cycles
 appeared as two near-identical copies (differing in one recorded length) the second copy,
 read as a correction of the first as in the original analysis, was retained. The analysed sample comprises
-\textbf{1,554 cycles from 118 women} ($M = 13.2$ cycles per woman, SD $= 6.1$, range
+\textbf{1,554 cycles from 118 women} (median 12 cycles per woman, IQR 11--13; $M = 13.2$, SD $= 6.1$, range
 5--45). Cycle lengths ranged from 18 to 54 days ($M = 29.3$, SD $= 3.9$, Mdn $= 28.5$,
 skewness $= 1.29$); 9.6\% of cycles were 35 days or longer. The source trial
 (ClinicalTrials.gov NCT00843336) enrolled women aged 18--42 years who reported cycle
@@ -382,7 +382,10 @@ cohorts ($n = 69$ and $49$ women in the filtered sample); cohort membership was 
 in the analysis. The archived file also carries an undocumented reproductive-category
 code that is non-zero for 46 cycles in 6 women; removing these cycles and splitting the
 sequences at them leaves the $\HW$ result unchanged ($\DM = 2.99$, $p = .11$; script
-\texttt{scripts/review\_followups.py}). All lengths were incremented by 1 to the haflaga
+\texttt{scripts/review\_followups.py}). Four further preprocessing variants (a four-cycle
+minimum, the other copy of the duplicated woman, dropping each woman's last cycle, and
+dropping the 4 analysed women whose archived mean cycle length does not match their
+rows) give $\HW$ $\DM$ between 2.69 and 3.11 ($p$ between .084 and .204). All lengths were incremented by 1 to the haflaga
 convention, giving $M = 30.3$, SD $= 3.9$.
 
 Because the detectors operate on \emph{consecutive} cycles, we verified that the
@@ -986,7 +989,8 @@ the joint test rejected in 26\% of datasets at $\rho = -0.25$ and 88\% at $\rho 
 (Holm family 15\% and 61\%; script \texttt{scripts/review\_followups.py}).
 
 \paragraph{Sensitivity to unequal follow-up.}
-Eleven women with 20 or more cycles contribute 20\% of cycles and 35\% of Haflaga events
+Eleven women with 20 or more cycles contribute 20\% of cycles and 35\% of Haflaga events, against 27\% expected
+under $\HW$ from their own multisets (two-sided $p = .26$)
 (21\%, 28\%, 11\% and 30\% of Dilug, Week, Week-Dilug and Dilug-in-Dilug events); the
 Spearman correlation between a woman's cycle count and her Haflaga events is 0.28. When
 every woman is truncated to her first 12 cycles (1,289 cycles), the observed counts are

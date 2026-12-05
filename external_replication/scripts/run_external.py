@@ -101,7 +101,7 @@ def comparison_tables(ref, ext, ref_val, ext_val, sens, out_md):
                   "| Null | 5-pattern D_M | p | split p | marginal two-sided p (Haf, Dil, Wk, W-D, DiD) | Holm |", "|---|---|---|---|---|---|"]
         for m in ["G", "iid", "W"]:
             s = sens[m]
-            lines.append(f"| H_{m} | {s['DM']} | {s['p_DM']} | {s['p_DM_split']} | {s['p_two']} | {s['holm']} |")
+            lines.append(f"| H_{m} | {s['DM']} | {s['p_DM']:.4f} | {s['p_DM_split']:.4f} | {[round(x, 4) for x in s['p_two']]} | {s['holm']} |")
         comp["sensitivity_L18_54"] = sens
     if ref_val is not None and ext_val is not None:
         lines += ["", "## Simulation validation\n", "| | Fehring | " + ext["dataset"] + " |", "|---|---|---|"]
@@ -114,8 +114,11 @@ def comparison_tables(ref, ext, ref_val, ext_val, sens, out_md):
         rc, ec = ref_val["part_c"], ext_val["part_c"]
         lines.append(f"| first-12 truncation: cycles, D_M, p | {rc['n_cycles']}, {rc['DM']:.2f}, {rc['pj']:.3f} | {ec['n_cycles']}, {ec['DM']:.2f}, {ec['pj']:.3f}"
                      + (" (inapplicable: no woman has > 12 cycles)" if ec.get("inapplicable") else "") + " |")
-        comp["validation"] = {"fehring": to_jsonable({k: ref_val[k] for k in ["part_a", "part_c"]} | {"part_b": [{k: v for k, v in r.items() if k not in ("pj", "pm")} for r in ref_val["part_b"]]}),
-                              "external": to_jsonable({k: ext_val[k] for k in ["part_a", "part_c"]} | {"part_b": [{k: v for k, v in r.items() if k not in ("pj", "pm")} for r in ext_val["part_b"]]})}
+        per_dataset = ("p_marg", "p_plug", "p_split")   # per-dataset Part A p-values (Marquette npz since 2026-12-05): not copied
+        comp["validation"] = {"fehring": to_jsonable({"part_a": [{k: v for k, v in r.items() if k not in per_dataset} for r in ref_val["part_a"]],
+                                                      "part_c": ref_val["part_c"]} | {"part_b": [{k: v for k, v in r.items() if k not in ("pj", "pm")} for r in ref_val["part_b"]]}),
+                              "external": to_jsonable({"part_a": [{k: v for k, v in r.items() if k not in per_dataset} for r in ext_val["part_a"]],
+                                                       "part_c": ext_val["part_c"]} | {"part_b": [{k: v for k, v in r.items() if k not in ("pj", "pm")} for r in ext_val["part_b"]]})}
     if "pairwise_rate_spearman" in ext:
         lines += ["", "## Exploratory pairwise (per-woman rates, Spearman, permutation p, Holm over 10 pairs)\n",
                   "| Pair | Fehring r / p / Holm | " + ext["dataset"] + " r / p / Holm |", "|---|---|---|"]

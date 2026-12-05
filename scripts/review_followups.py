@@ -41,11 +41,25 @@ Utah = external_replication/data/sequences.csv + external_replication/results/nu
                    analysis of scripts/sim_validation.py Part B (part_b_worker; Marquette design), R datasets x
                    B_IN within-woman permutations per dataset (default 400 x 2,000, as in Part B); seeds
                    5000 + round(100|rho|). Reports marginal, Holm-any and joint power with binomial MC SE.
+  h  long_followup_share  Marquette and Utah: share of each pattern's events held by women with >= 20 cycles,
+                   observed and under H_W (from the cached per-woman replicates: the same share in every replicate,
+                   replicates with zero events of that pattern excluded). Reports null mean, 2.5/97.5 percentiles,
+                   two-sided Monte Carlo p (patterns.two_sided_p) and the one-sided upper p (b+ + 1)/(B' + 1).
+  i  cycles_per_woman  Distribution of cycles per woman (n, mean, SD, min, quartiles, max) in both cohorts.
+  j  marquette_preprocessing  Marquette preprocessing variants, rebuilt from data/RawData.csv with
+                   scripts/filter_raw.py: baseline (must reproduce data/FilteredData.csv and the cached
+                   replicates exactly), minimum 4 cycles, the first (dropped) copy of nfp8107 kept instead of the
+                   second, each woman's last recorded cycle dropped, and the analysed women whose archived
+                   MeanCycleLength differs from the mean of their released rows by more than 0.06 days dropped.
+                   For each variant the three nulls are regenerated exactly as scripts/rerun_nulls.py (per
+                   replicate perm_global, multinomial_iid, perm_within, one generator), B = 50,000, seed 17,
+                   in memory only.
 
 Usage (from the repository root):
   python scripts/review_followups.py                 # all blocks (~10 min on 4 cores)
   python scripts/review_followups.py a b c e         # selected blocks; other blocks already in the JSON are kept
   python scripts/review_followups.py g --R 200 --BIN 1000   # reduced power run
+  python scripts/review_followups.py h i j           # blocks added after the author-accepted 2026-12-05 review
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -284,18 +298,132 @@ def block_g(_c=None, R=400, B_IN=2000, levels=(-0.25, -0.5)):
     return out
 
 
+# ── h ──────────────────────────────────────────────────────────────────────────
+def block_h(c, min_cycles=20):
+    long = c["n_i"] >= min_cycles
+    obs_tot = c["obs_w"].sum(0)
+    obs_long = c["obs_w"][long].sum(0)
+    tot = np.empty((c["B"], 5)); lng = np.empty((c["B"], 5))
+    for k in range(0, c["B"], CHUNK):
+        Wk = c["W"][k:k + CHUNK].astype(np.int32)
+        tot[k:k + CHUNK] = Wk.sum(1); lng[k:k + CHUNK] = Wk[:, long, :].sum(1)
+    per = {}
+    for j, lab in enumerate(PATTERN_LABELS):
+        ok = tot[:, j] > 0
+        share = lng[ok, j] / tot[ok, j]
+        so = obs_long[j] / obs_tot[j] if obs_tot[j] > 0 else float("nan")
+        up = (np.count_nonzero(share >= so - 1e-12) + 1) / (len(share) + 1)
+        per[lab] = dict(observed_events_long=int(obs_long[j]), observed_events_total=int(obs_tot[j]),
+                        observed_share=r4(so), null_mean_share=r4(share.mean()),
+                        null_95=r4(np.percentile(share, [2.5, 97.5])), p_two=r4(two_sided_p(share, so)),
+                        p_upper=r4(up), n_replicates_used=int(ok.sum()))
+    return dict(min_cycles=min_cycles, n_women_long=int(long.sum()),
+                share_cycles_long=r4(c["n_i"][long].sum() / c["n_i"].sum()), per_pattern=per,
+                null="H_W (cached per-woman replicates)", B=c["B"], seed=c["seed"])
+
+
+# ── i ──────────────────────────────────────────────────────────────────────────
+def block_i(c):
+    n = c["n_i"]
+    q = np.percentile(n, [25, 50, 75])
+    return dict(n_women=int(len(n)), n_cycles=int(n.sum()), mean=r4(n.mean(), 2), sd=r4(n.std(ddof=1), 2),
+                min=int(n.min()), q25=r4(q[0], 1), median=r4(q[1], 1), q75=r4(q[2], 1), max=int(n.max()),
+                quantile_method="numpy.percentile, linear interpolation")
+
+
+# ── j ──────────────────────────────────────────────────────────────────────────
+def marquette_variants():
+    from filter_raw import filter_raw
+    raw = pd.read_csv(os.path.join(ROOT, "data", "RawData.csv"))
+    base = filter_raw(raw, verbose=False)
+    ref = pd.read_csv(COHORTS["marquette"][0])
+    assert base.equals(ref), "filter_raw does not reproduce data/FilteredData.csv"
+    v = {"baseline": (base, "data/FilteredData.csv (filter_raw.py)")}
+    dup_w = sorted(set(raw.loc[raw.duplicated(["ClientID", "CycleNumber"], keep=False), "ClientID"]) - {"nfp8107"})
+    d = raw[~raw["ClientID"].isin(dup_w)].reset_index(drop=True)
+    v1 = d.groupby("ClientID").filter(lambda x: len(x) >= 4).reset_index(drop=True)
+    idx = v1.index[v1["ClientID"] == "nfp8107"]
+    n_dup = v1.loc[idx].duplicated(["ClientID", "CycleNumber"], keep="last").sum()
+    v["min4_cycles"] = (v1.drop(idx[:n_dup]).reset_index(drop=True), "women with >= 4 cycles kept (filter_raw step 2 with 4)")
+    idx = base.index[base["ClientID"] == "nfp8107"]
+    raw_w = raw[raw["ClientID"] == "nfp8107"]
+    n_dup = raw_w.duplicated(["ClientID", "CycleNumber"], keep="last").sum()
+    alt = raw_w.iloc[:n_dup]                      # the first copy (dropped in the baseline)
+    v2 = pd.concat([base.iloc[:idx[0]], alt, base.iloc[idx[0] + n_dup:]]).reset_index(drop=True)
+    assert len(v2) == len(base)
+    v["nfp8107_first_copy"] = (v2, "first copy of nfp8107 cycles 1-8 kept instead of the second")
+    v["last_cycle_dropped"] = (base[base.duplicated("ClientID", keep="last")].reset_index(drop=True),
+                               "each woman's last recorded cycle dropped")
+    m = base.groupby("ClientID", sort=False).agg(arch=("MeanCycleLength", "first"), rel=("LengthofCycle", "mean"))
+    m["arch"] = pd.to_numeric(m["arch"], errors="coerce")
+    bad = m[m["arch"].notna() & ((m["arch"] - m["rel"]).abs() > 0.06)].index.tolist()
+    v["meancyclelength_mismatch_dropped"] = (base[~base["ClientID"].isin(bad)].reset_index(drop=True),
+                                             f"analysed women with archived MeanCycleLength off by > 0.06 days dropped: {bad}")
+    return v, dict(n_women_with_meancyclelength=int(m["arch"].notna().sum()), mismatch_women=bad)
+
+
+def analyse_variant(args):
+    name, df, B, seed = args
+    H = df["LengthofCycle"].to_numpy(np.int64) + 1
+    ids = df["ClientID"].to_numpy()
+    starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
+    bounds = list(zip(starts.tolist(), np.r_[starts[1:], len(H)].tolist()))
+    wid = np.repeat(np.arange(len(bounds)), np.diff(np.r_[starts, len(H)]))
+    C = Counter(wid, weekly_anchor_set(H))
+    obs = C.count(H)
+    vals, cnt = np.unique(H, return_counts=True); probs = cnt / cnt.sum()
+    rng = np.random.default_rng(seed)
+    G = np.zeros((B, 5), np.int16); I = np.zeros((B, 5), np.int16); W = np.zeros((B, 5), np.int16)
+    for r in range(B):
+        G[r] = C.count(perm_global(H, rng))
+        I[r] = C.count(multinomial_iid(H, rng, vals, probs))
+        W[r] = C.count(perm_within(H, bounds, rng))
+    res = dict(n_women=len(bounds), n_cycles=int(len(H)), observed=obs.tolist())
+    for lab, arr in (("G", G), ("iid", I), ("W", W)):
+        a = arr.astype(float)
+        mu, sd = a.mean(0), a.std(0, ddof=1)
+        p = np.array([two_sided_p(a[:, j], obs[j]) for j in range(5)])
+        DM, pj, dmn, _ = mahalanobis_test(a, obs.astype(float))
+        res[lab] = dict(null_mean=r4(mu, 2), z=r4((obs - mu) / sd, 2), p_two=r4(p), holm=r4(holm_adjust(p), 3),
+                        min_holm=r4(holm_adjust(p).min(), 3), DM=r4(DM, 3), p_DM=r4(pj),
+                        n_exceed_DM=int(np.count_nonzero(dmn >= DM)))
+    return name, res, (G, I, W)
+
+
+def block_j(_c=None, B=B_MAIN):
+    variants, meta = marquette_variants()
+    jobs = [(k, df, B, SEED) for k, (df, _) in variants.items()]
+    with mp.get_context("fork").Pool(4) as pool:
+        runs = pool.map(analyse_variant, jobs)
+    out = {"B": B, "seed": SEED, "generator": "scripts/rerun_nulls.py loop (perm_global, multinomial_iid, perm_within per replicate)",
+           "meancyclelength_check": meta, "variants": {}}
+    for name, res, (G, I, W) in runs:
+        res["description"] = variants[name][1]
+        out["variants"][name] = res
+        if name == "baseline":
+            R = np.load(COHORTS["marquette"][1])
+            same = all(np.array_equal(x, R[k]) for x, k in ((G, "perm"), (I, "multi"), (W, "within")))
+            assert same, "baseline variant does not reproduce results/null_replicates.npz"
+            out["baseline_identical_to_cached_npz"] = same
+    alt = [v for k, v in out["variants"].items() if k != "baseline"]
+    out["range_over_non_baseline_variants_W"] = dict(DM=[min(v["W"]["DM"] for v in alt), max(v["W"]["DM"] for v in alt)],
+                                                      p_DM=[min(v["W"]["p_DM"] for v in alt), max(v["W"]["p_DM"] for v in alt)],
+                                                      min_holm=min(v["W"]["min_holm"] for v in alt))
+    return out
+
+
 # ── driver ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("blocks", nargs="*", default=list("abcdefg"))
+    ap.add_argument("blocks", nargs="*", default=list("abcdefghij"))
     ap.add_argument("--R", type=int, default=400)
     ap.add_argument("--BIN", type=int, default=2000)
     a = ap.parse_args()
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     out["labels"] = PATTERN_LABELS
     t0 = time.time()
-    need = set(a.blocks) & set("abcef")
-    cohorts = {k: load_cohort(k) for k in (COHORTS if need & set("abce") else ["marquette"])} if need else {}
+    need = set(a.blocks) & set("abcefhi")
+    cohorts = {k: load_cohort(k) for k in (COHORTS if need & set("abcehi") else ["marquette"])} if need else {}
     for blk in a.blocks:
         if blk in "abce":
             fn, key = {"a": (block_a, "a_sd_gap"), "b": (block_b, "b_spearman_obs_vs_expected"),
@@ -308,6 +436,11 @@ if __name__ == "__main__":
             out["d_reproductive_category"] = block_d()
         elif blk == "f":
             out["f_seed_sensitivity"] = block_f(cohorts["marquette"])
+        elif blk in "hi":
+            fn, key = {"h": (block_h, "h_long_followup_share"), "i": (block_i, "i_cycles_per_woman")}[blk]
+            out[key] = {k: fn(c) for k, c in cohorts.items()}
+        elif blk == "j":
+            out["j_marquette_preprocessing"] = block_j()
         elif blk == "g":
             out["g_negative_ar1_power"] = block_g(R=a.R, B_IN=a.BIN)
         print(f"block {blk} done ({time.time() - t0:.0f}s)", flush=True)

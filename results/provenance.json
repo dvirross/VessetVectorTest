@@ -1,0 +1,100 @@
+{
+ "code_commit": "1d9fdf7abb8f9c1289cb23abc6576f72a3539b0c",
+ "working_tree_dirty": true,
+ "data_file": "data/FilteredData.csv",
+ "data_sha256": "508ee88efb18bcd29c7ed6f841827377bb8d72a8c7dd38fdeb40cf08691f7811",
+ "command": "python scripts/provenance.py",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "pandas": "3.1.2",
+ "bit_generator": "PCG64 (numpy.random.default_rng)",
+ "timestamp": "2026-12-05T23:15:21Z",
+ "note": "Hashes describe the result files as they are on disk when this script ran; the code commit is HEAD at that time, not necessarily the commit that produced each file (see each file's own metadata where present and the git log).",
+ "files": {
+  "directional_ordering.json": {
+   "sha256": "da658267c1b0b98f886b7b381aa6441f8ce40bf8f9c1e4d453c1124cf3d77a15",
+   "bytes": 1539,
+   "generated_by": "python scripts/directional_ordering.py",
+   "seeds": "cached replicates (seed 17)",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "directional_ordering_utah.json": {
+   "sha256": "49f5fe06a85c03238fd7ed17c3a5b81e4ba0d2683f81a34b08504fd6a81d6b2c",
+   "bytes": 2137,
+   "generated_by": "python scripts/directional_ordering.py",
+   "seeds": "cached Utah replicates (seed 17)",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "hcc_joint.npz": {
+   "sha256": "2bd6036b4467afe30d8d193b7e7f821d4a24141e95fed786cce9185a77d3bd93",
+   "bytes": 684966,
+   "generated_by": "python scripts/hcc_joint.py 50000 17",
+   "seeds": "17",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "hcc_null.npz": {
+   "sha256": "89a47d94f79bb0c7b8a978bad6a1454dd2d6ca300d0c9dcc130e1edd7b88279e",
+   "bytes": 4025,
+   "generated_by": "python scripts/hcc_rule.py 50000 17",
+   "seeds": "17",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "heterogeneity_benchmark.json": {
+   "sha256": "18576c939b7c334c9347c6faca5000ab9534e282b4b299d2cc3b619769d8b1b1",
+   "bytes": 715,
+   "generated_by": "python scripts/heterogeneity_benchmark.py",
+   "seeds": "17",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "independent_check.json": {
+   "sha256": "77cc23ea846ebe96933b13b30e911a75a42d3083cf26187d655dc1ad4453ff25",
+   "bytes": 993,
+   "generated_by": "python -I scripts/independent_check.py",
+   "seeds": "see file",
+   "last_modified_utc": "2026-12-05T23:13:01Z"
+  },
+  "null_replicates.npz": {
+   "sha256": "6bcd233458a34d188f834068406f1266047df9f0daefb5d041f4e323c15bc3b5",
+   "bytes": 6230902,
+   "generated_by": "python scripts/rerun_nulls.py 50000 17",
+   "seeds": "17",
+   "last_modified_utc": "2026-12-04T08:08:39Z"
+  },
+  "per_woman_hw.json": {
+   "sha256": "a42798ce3bf252a7daeca8c7f18b4171a4c5ac4f0edfa28a6748cae621d5616c",
+   "bytes": 6190,
+   "generated_by": "python scripts/per_woman_hw.py",
+   "seeds": "cached replicates (seed 17)",
+   "last_modified_utc": "2026-12-05T20:37:08Z"
+  },
+  "per_woman_hw_utah.json": {
+   "sha256": "28abcd15b7cbed2e0269aaf036e405859556e813d5ec0baf309a53f795fa5c93",
+   "bytes": 6190,
+   "generated_by": "python scripts/per_woman_hw.py",
+   "seeds": "cached Utah replicates (seed 17)",
+   "last_modified_utc": "2026-12-05T20:37:12Z"
+  },
+  "review_followups.json": {
+   "sha256": "c32859e76f6ca2e1ceb4e77d06af0cfc257996a92e03715594231b4e7886b6d4",
+   "bytes": 20116,
+   "generated_by": "python scripts/review_followups.py [blocks]",
+   "seeds": "17 (block f also 101, 202, 303, 20261204; block g 5025, 5050)",
+   "last_modified_utc": "2026-12-05T22:54:21Z"
+  },
+  "sim_validation.npz": {
+   "sha256": "aeaaa020a4ca7418d5d54479183dd558daed421b9dc7242a408696a9b19ec489",
+   "bytes": 41316,
+   "generated_by": "python scripts/sim_validation.py",
+   "seeds": "Part A 100/101/102; Part B 1000-1003, 2000-2003; Part C 300",
+   "last_modified_utc": "2026-12-05T23:05:43Z"
+  },
+  "summary.json": {
+   "sha256": "e035c03b9565b2a9635ed530eb1e03ebe29637edc5565f1186eae02f9a014738",
+   "bytes": 7054,
+   "generated_by": "python scripts/postprocess.py",
+   "seeds": "17 (pairwise permutations)",
+   "last_modified_utc": "2026-12-05T22:57:23Z"
+  }
+ }
+}

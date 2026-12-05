@@ -1,6 +1,8 @@
 # Biometrical Journal Case Study — pre-submission triage, round 2 (triage only; no edits made)
 
-Manuscript: `paper/vesset_stat.tex` at commit `7192759` (32 pp.).
+> **Historical record (September 2026; banner added 2026-12-05).** Numbers and open items below predate the 2026-09-22 Week-Dilug correction and later revisions and are left unchanged; current values are in `results/summary.json` and the manuscript.
+
+Manuscript: `paper/vesset_stat.tex` at commit `7192759` (32 pp.; that commit is not preserved in this repository, whose history starts at 16e37a2, 2026-09-16).
 Reviews: **R-Stat** = ChatGPT independent referee report (Major Revision; "not this exact version"); **R-Fit** = Gemini editorial/referee review (Minor Revision; "submit now"); **R-Lit** = Perplexity literature/novelty audit, two passes (both "No, reframe first"; the second pass is largely a plan and a set of clarifying questions rather than an audit).
 
 Every disputed statement was checked against the current LaTeX source by line number. One numerical check was run on the data solely to judge the severity of R-Stat's pairwise-permutation objection (nothing was added to the manuscript, code or results).

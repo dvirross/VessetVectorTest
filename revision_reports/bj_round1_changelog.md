@@ -1,5 +1,7 @@
 # Biometrical Journal pre-submission revision — change log (Stage 6)
 
+> **Historical record (September 2026; banner added 2026-12-05).** Numbers and open items below predate the 2026-09-22 Week-Dilug correction and later revisions and are left unchanged; current values are in `results/summary.json` and the manuscript.
+
 Companion to `bj_round1_triage.md` (Stage 1 matrix). Reviews: R-Stat (ChatGPT, statistical), R-Fit (Gemini, journal fit), R-Lit (Perplexity, literature/novelty). Item numbers refer to the triage matrix.
 
 ## A. Issues resolved

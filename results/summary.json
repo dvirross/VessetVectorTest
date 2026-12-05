@@ -480,5 +480,24 @@
    "p_fisher": 0.8152,
    "p_holm": 1.0
   }
- ]
+ ],
+ "pairwise_seed": 17,
+ "provenance": {
+  "code_commit": "f6d43e8a2667f03d383fe0213d0faf90df0d8534",
+  "working_tree_dirty": true,
+  "data_file": "data/FilteredData.csv",
+  "data_sha256": "508ee88efb18bcd29c7ed6f841827377bb8d72a8c7dd38fdeb40cf08691f7811",
+  "command": "python scripts/postprocess.py",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "bit_generator": "PCG64 (numpy.random.default_rng)",
+  "timestamp": "2026-12-05T22:57:23Z",
+  "replicates_file": "results/null_replicates.npz",
+  "replicates_seed": 17,
+  "B": 50000,
+  "pairwise_seed": 17,
+  "pairwise_B": 50000
+ }
 }

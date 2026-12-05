@@ -136,6 +136,7 @@ def main():
     res, R = analyse("baseline", base)
     cached = np.load(os.path.join(EXT, "results", "null_replicates.npz"))
     res["reproduces_cached_replicates"] = bool(all(np.array_equal(R[k], cached[k]) for k in ("perm", "multi", "within")))
+    assert res["reproduces_cached_replicates"], "baseline does not reproduce the cached replicates"
     out["baseline"] = res
     out["all5_run"] = analyse("all5_run", all5)[0]
     out["all5_woman"] = analyse("all5_woman", all5, pooled=True)[0]

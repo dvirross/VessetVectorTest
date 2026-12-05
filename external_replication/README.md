@@ -7,10 +7,10 @@ folder is written by the code here; counting rules are imported from `../scripts
 
 | | |
 |---|---|
-| `reports/utah_replication_report.md` | all results and the side-by-side with Fehring |
+| `reports/utah_replication_report.md` | results as of 2026-09-17 (see its superseded-numbers note) and the side-by-side with Fehring |
 | `reports/utah_preprocessing_and_deviations.md` | dataset selection, checksums, preprocessing rules, deviation log |
 | `reports/utah_manuscript_subsection_draft.md` | draft subsection (not inserted in the manuscript) |
-| `reports/2026-11-17_preprocessing_verification.md` | preprocessing verification: Marquette-vs-Utah decision table, independent re-derivation from the raw deposit, twelve-specification sensitivity (`scripts/preprocessing_sensitivity.py` → `results/preprocessing_sensitivity.json`); H_W D_M 1.15–2.11, p ≥ .49 |
+| `reports/2026-11-17_preprocessing_verification.md` | preprocessing verification: Marquette-vs-Utah decision table, independent re-derivation from the raw deposit, twelve-specification sensitivity (`scripts/preprocessing_sensitivity.py` → `results/preprocessing_sensitivity.json`); H_W D_M 1.15–2.11, p ≥ .48 |
 | `reports/2026-11-01_preprocessing_audit_and_open_questions.md` | independent preprocessing audit; its run-selection question is answered by `all_runs_sensitivity.py` (SI Table S8); the remaining questions (counting across gaps, the separate CEIBA release) are open author decisions |
 | `data/` | raw deposit (`raw/`), analysed `sequences.csv` (270 women, 2,139 cycles), `women.csv`, `preprocessing.json` |
 | `results/` | B = 50,000 replicates, summary, 18–54 sensitivity, validation, comparison tables, figures, provenance, `all_runs_sensitivity.json` (run-selection sensitivity, SI Table S8), `preprocessing_sensitivity.json` (twelve preprocessing specifications, 2026-11-17) |

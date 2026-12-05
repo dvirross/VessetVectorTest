@@ -502,5 +502,781 @@
     ]
    }
   ]
+ },
+ "h_long_followup_share": {
+  "marquette": {
+   "min_cycles": 20,
+   "n_women_long": 11,
+   "share_cycles_long": 0.2014,
+   "per_pattern": {
+    "Haflaga": {
+     "observed_events_long": 9,
+     "observed_events_total": 26,
+     "observed_share": 0.3462,
+     "null_mean_share": 0.2716,
+     "null_95": [
+      0.1429,
+      0.4074
+     ],
+     "p_two": 0.2574,
+     "p_upper": 0.1287,
+     "n_replicates_used": 50000
+    },
+    "Dilug": {
+     "observed_events_long": 13,
+     "observed_events_total": 61,
+     "observed_share": 0.2131,
+     "null_mean_share": 0.2393,
+     "null_95": [
+      0.1481,
+      0.3333
+     ],
+     "p_two": 0.5937,
+     "p_upper": 0.7077,
+     "n_replicates_used": 50000
+    },
+    "Week": {
+     "observed_events_long": 9,
+     "observed_events_total": 32,
+     "observed_share": 0.2812,
+     "null_mean_share": 0.3051,
+     "null_95": [
+      0.2059,
+      0.4103
+     ],
+     "p_two": 0.6663,
+     "p_upper": 0.6882,
+     "n_replicates_used": 50000
+    },
+    "Week-Dilug": {
+     "observed_events_long": 2,
+     "observed_events_total": 18,
+     "observed_share": 0.1111,
+     "null_mean_share": 0.167,
+     "null_95": [
+      0.0476,
+      0.2941
+     ],
+     "p_two": 0.4154,
+     "p_upper": 0.816,
+     "n_replicates_used": 50000
+    },
+    "Dilug-in-Dilug": {
+     "observed_events_long": 8,
+     "observed_events_total": 27,
+     "observed_share": 0.2963,
+     "null_mean_share": 0.2636,
+     "null_95": [
+      0.1389,
+      0.4
+     ],
+     "p_two": 0.6113,
+     "p_upper": 0.3057,
+     "n_replicates_used": 50000
+    }
+   },
+   "null": "H_W (cached per-woman replicates)",
+   "B": 50000,
+   "seed": 17
+  },
+  "utah": {
+   "min_cycles": 20,
+   "n_women_long": 0,
+   "share_cycles_long": 0.0,
+   "per_pattern": {
+    "Haflaga": {
+     "observed_events_long": 0,
+     "observed_events_total": 41,
+     "observed_share": 0.0,
+     "null_mean_share": 0.0,
+     "null_95": [
+      0.0,
+      0.0
+     ],
+     "p_two": 1.0,
+     "p_upper": 1.0,
+     "n_replicates_used": 50000
+    },
+    "Dilug": {
+     "observed_events_long": 0,
+     "observed_events_total": 76,
+     "observed_share": 0.0,
+     "null_mean_share": 0.0,
+     "null_95": [
+      0.0,
+      0.0
+     ],
+     "p_two": 1.0,
+     "p_upper": 1.0,
+     "n_replicates_used": 50000
+    },
+    "Week": {
+     "observed_events_long": 0,
+     "observed_events_total": 35,
+     "observed_share": 0.0,
+     "null_mean_share": 0.0,
+     "null_95": [
+      0.0,
+      0.0
+     ],
+     "p_two": 1.0,
+     "p_upper": 1.0,
+     "n_replicates_used": 50000
+    },
+    "Week-Dilug": {
+     "observed_events_long": 0,
+     "observed_events_total": 42,
+     "observed_share": 0.0,
+     "null_mean_share": 0.0,
+     "null_95": [
+      0.0,
+      0.0
+     ],
+     "p_two": 1.0,
+     "p_upper": 1.0,
+     "n_replicates_used": 50000
+    },
+    "Dilug-in-Dilug": {
+     "observed_events_long": 0,
+     "observed_events_total": 41,
+     "observed_share": 0.0,
+     "null_mean_share": 0.0,
+     "null_95": [
+      0.0,
+      0.0
+     ],
+     "p_two": 1.0,
+     "p_upper": 1.0,
+     "n_replicates_used": 50000
+    }
+   },
+   "null": "H_W (cached per-woman replicates)",
+   "B": 50000,
+   "seed": 17
+  }
+ },
+ "i_cycles_per_woman": {
+  "marquette": {
+   "n_women": 118,
+   "n_cycles": 1554,
+   "mean": 13.17,
+   "sd": 6.06,
+   "min": 5,
+   "q25": 11.0,
+   "median": 12.0,
+   "q75": 13.0,
+   "max": 45,
+   "quantile_method": "numpy.percentile, linear interpolation"
+  },
+  "utah": {
+   "n_women": 270,
+   "n_cycles": 2139,
+   "mean": 7.92,
+   "sd": 2.68,
+   "min": 5,
+   "q25": 6.0,
+   "median": 7.0,
+   "q75": 10.0,
+   "max": 15,
+   "quantile_method": "numpy.percentile, linear interpolation"
+  }
+ },
+ "j_marquette_preprocessing": {
+  "B": 50000,
+  "seed": 17,
+  "generator": "scripts/rerun_nulls.py loop (perm_global, multinomial_iid, perm_within per replicate)",
+  "meancyclelength_check": {
+   "n_women_with_meancyclelength": 99,
+   "mismatch_women": [
+    "nfp8083",
+    "nfp8094",
+    "nfp8116",
+    "nfp8212"
+   ]
+  },
+  "variants": {
+   "baseline": {
+    "n_women": 118,
+    "n_cycles": 1554,
+    "observed": [
+     26,
+     61,
+     32,
+     18,
+     27
+    ],
+    "G": {
+     "null_mean": [
+      11.31,
+      48.92,
+      27.02,
+      16.61,
+      27.17
+     ],
+     "z": [
+      4.5,
+      1.84,
+      1.24,
+      0.42,
+      -0.03
+     ],
+     "p_two": [
+      0.0002,
+      0.085,
+      0.2647,
+      0.7744,
+      1.0
+     ],
+     "holm": [
+      0.001,
+      0.34,
+      0.794,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 5.074,
+     "p_DM": 0.0002,
+     "n_exceed_DM": 7
+    },
+    "iid": {
+     "null_mean": [
+      11.48,
+      48.86,
+      27.09,
+      16.73,
+      27.3
+     ],
+     "z": [
+      4.39,
+      1.84,
+      0.98,
+      0.32,
+      -0.06
+     ],
+     "p_two": [
+      0.0003,
+      0.082,
+      0.3732,
+      0.8173,
+      1.0
+     ],
+     "holm": [
+      0.001,
+      0.328,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 4.865,
+     "p_DM": 0.0003,
+     "n_exceed_DM": 16
+    },
+    "W": {
+     "null_mean": [
+      31.84,
+      67.04,
+      33.79,
+      21.46,
+      39.12
+     ],
+     "z": [
+      -1.25,
+      -0.82,
+      -0.46,
+      -1.05,
+      -2.07
+     ],
+     "p_two": [
+      0.2536,
+      0.4596,
+      0.7489,
+      0.3702,
+      0.0383
+     ],
+     "holm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.192
+     ],
+     "min_holm": 0.192,
+     "DM": 2.972,
+     "p_DM": 0.1146,
+     "n_exceed_DM": 5728
+    },
+    "description": "data/FilteredData.csv (filter_raw.py)"
+   },
+   "min4_cycles": {
+    "n_women": 126,
+    "n_cycles": 1586,
+    "observed": [
+     27,
+     61,
+     32,
+     19,
+     27
+    ],
+    "G": {
+     "null_mean": [
+      11.44,
+      49.49,
+      26.97,
+      17.19,
+      27.26
+     ],
+     "z": [
+      4.76,
+      1.74,
+      1.25,
+      0.54,
+      -0.05
+     ],
+     "p_two": [
+      0.0001,
+      0.1034,
+      0.2601,
+      0.6875,
+      1.0
+     ],
+     "holm": [
+      0.0,
+      0.413,
+      0.78,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.0,
+     "DM": 5.261,
+     "p_DM": 0.0001,
+     "n_exceed_DM": 3
+    },
+    "iid": {
+     "null_mean": [
+      11.6,
+      49.35,
+      27.06,
+      17.29,
+      27.37
+     ],
+     "z": [
+      4.64,
+      1.75,
+      0.99,
+      0.42,
+      -0.07
+     ],
+     "p_two": [
+      0.0002,
+      0.0986,
+      0.37,
+      0.7383,
+      1.0
+     ],
+     "holm": [
+      0.001,
+      0.394,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 5.058,
+     "p_DM": 0.0002,
+     "n_exceed_DM": 9
+    },
+    "W": {
+     "null_mean": [
+      32.31,
+      67.74,
+      33.75,
+      21.97,
+      39.48
+     ],
+     "z": [
+      -1.12,
+      -0.91,
+      -0.45,
+      -0.89,
+      -2.12
+     ],
+     "p_two": [
+      0.3081,
+      0.4051,
+      0.7532,
+      0.463,
+      0.0327
+     ],
+     "holm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.163
+     ],
+     "min_holm": 0.163,
+     "DM": 2.941,
+     "p_DM": 0.1239,
+     "n_exceed_DM": 6192
+    },
+    "description": "women with >= 4 cycles kept (filter_raw step 2 with 4)"
+   },
+   "nfp8107_first_copy": {
+    "n_women": 118,
+    "n_cycles": 1554,
+    "observed": [
+     26,
+     61,
+     32,
+     18,
+     26
+    ],
+    "G": {
+     "null_mean": [
+      11.32,
+      48.93,
+      27.02,
+      16.61,
+      27.17
+     ],
+     "z": [
+      4.49,
+      1.84,
+      1.24,
+      0.42,
+      -0.23
+     ],
+     "p_two": [
+      0.0002,
+      0.0853,
+      0.2647,
+      0.7744,
+      0.912
+     ],
+     "holm": [
+      0.001,
+      0.341,
+      0.794,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 5.062,
+     "p_DM": 0.0002,
+     "n_exceed_DM": 7
+    },
+    "iid": {
+     "null_mean": [
+      11.48,
+      48.88,
+      27.09,
+      16.73,
+      27.3
+     ],
+     "z": [
+      4.39,
+      1.84,
+      0.98,
+      0.32,
+      -0.26
+     ],
+     "p_two": [
+      0.0003,
+      0.0815,
+      0.3732,
+      0.8173,
+      0.8928
+     ],
+     "holm": [
+      0.001,
+      0.326,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 4.86,
+     "p_DM": 0.0004,
+     "n_exceed_DM": 18
+    },
+    "W": {
+     "null_mean": [
+      31.84,
+      67.18,
+      33.79,
+      21.46,
+      39.1
+     ],
+     "z": [
+      -1.25,
+      -0.84,
+      -0.46,
+      -1.05,
+      -2.24
+     ],
+     "p_two": [
+      0.2536,
+      0.449,
+      0.7489,
+      0.3702,
+      0.0238
+     ],
+     "holm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.119
+     ],
+     "min_holm": 0.119,
+     "DM": 3.113,
+     "p_DM": 0.0839,
+     "n_exceed_DM": 4192
+    },
+    "description": "first copy of nfp8107 cycles 1-8 kept instead of the second"
+   },
+   "last_cycle_dropped": {
+    "n_women": 118,
+    "n_cycles": 1436,
+    "observed": [
+     23,
+     56,
+     26,
+     16,
+     24
+    ],
+    "G": {
+     "null_mean": [
+      10.04,
+      44.32,
+      23.83,
+      15.12,
+      24.31
+     ],
+     "z": [
+      4.22,
+      1.88,
+      0.57,
+      0.28,
+      -0.06
+     ],
+     "p_two": [
+      0.0004,
+      0.0815,
+      0.6534,
+      0.8881,
+      1.0
+     ],
+     "holm": [
+      0.002,
+      0.326,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.002,
+     "DM": 4.769,
+     "p_DM": 0.0005,
+     "n_exceed_DM": 26
+    },
+    "iid": {
+     "null_mean": [
+      10.19,
+      44.23,
+      23.9,
+      15.22,
+      24.39
+     ],
+     "z": [
+      4.1,
+      1.87,
+      0.44,
+      0.21,
+      -0.08
+     ],
+     "p_two": [
+      0.0006,
+      0.078,
+      0.7178,
+      0.911,
+      1.0
+     ],
+     "holm": [
+      0.003,
+      0.312,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.003,
+     "DM": 4.602,
+     "p_DM": 0.0011,
+     "n_exceed_DM": 52
+    },
+    "W": {
+     "null_mean": [
+      28.25,
+      61.54,
+      29.41,
+      19.68,
+      35.7
+     ],
+     "z": [
+      -1.18,
+      -0.79,
+      -0.91,
+      -1.14,
+      -2.09
+     ],
+     "p_two": [
+      0.2829,
+      0.4829,
+      0.4392,
+      0.3284,
+      0.0367
+     ],
+     "holm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.183
+     ],
+     "min_holm": 0.183,
+     "DM": 3.047,
+     "p_DM": 0.0959,
+     "n_exceed_DM": 4795
+    },
+    "description": "each woman's last recorded cycle dropped"
+   },
+   "meancyclelength_mismatch_dropped": {
+    "n_women": 114,
+    "n_cycles": 1501,
+    "observed": [
+     26,
+     59,
+     29,
+     18,
+     27
+    ],
+    "G": {
+     "null_mean": [
+      10.73,
+      47.04,
+      25.17,
+      16.23,
+      26.13
+     ],
+     "z": [
+      4.83,
+      1.84,
+      0.98,
+      0.54,
+      0.18
+     ],
+     "p_two": [
+      0.0001,
+      0.0839,
+      0.3906,
+      0.6876,
+      0.9187
+     ],
+     "holm": [
+      0.001,
+      0.336,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.001,
+     "DM": 5.351,
+     "p_DM": 0.0001,
+     "n_exceed_DM": 6
+    },
+    "iid": {
+     "null_mean": [
+      10.88,
+      46.99,
+      25.18,
+      16.31,
+      26.17
+     ],
+     "z": [
+      4.68,
+      1.85,
+      0.79,
+      0.43,
+      0.17
+     ],
+     "p_two": [
+      0.0,
+      0.0826,
+      0.4826,
+      0.7351,
+      0.925
+     ],
+     "holm": [
+      0.0,
+      0.33,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min_holm": 0.0,
+     "DM": 5.144,
+     "p_DM": 0.0002,
+     "n_exceed_DM": 8
+    },
+    "W": {
+     "null_mean": [
+      30.54,
+      65.28,
+      31.48,
+      21.17,
+      37.67
+     ],
+     "z": [
+      -0.99,
+      -0.86,
+      -0.65,
+      -0.97,
+      -1.85
+     ],
+     "p_two": [
+      0.3803,
+      0.4313,
+      0.6076,
+      0.4157,
+      0.07
+     ],
+     "holm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "min_holm": 0.35,
+     "DM": 2.691,
+     "p_DM": 0.2035,
+     "n_exceed_DM": 10172
+    },
+    "description": "analysed women with archived MeanCycleLength off by > 0.06 days dropped: ['nfp8083', 'nfp8094', 'nfp8116', 'nfp8212']"
+   }
+  },
+  "baseline_identical_to_cached_npz": true,
+  "range_over_non_baseline_variants_W": {
+   "DM": [
+    2.691,
+    3.113
+   ],
+   "p_DM": [
+    0.0839,
+    0.2035
+   ],
+   "min_holm": 0.119
+  }
  }
 }

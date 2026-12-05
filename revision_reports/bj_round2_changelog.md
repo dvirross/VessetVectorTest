@@ -1,5 +1,7 @@
 # Biometrical Journal Case Study — targeted pre-submission revision (round 2) — change log
 
+> **Historical record (September 2026; banner added 2026-12-05).** Numbers and open items below predate the 2026-09-22 Week-Dilug correction and later revisions and are left unchanged; current values are in `results/summary.json` and the manuscript.
+
 Scope: implement only the items in `bj_round2_triage.md` (Groups 1–2). No study redesign, no new statistical methods, no new simulation families. Manuscript at start: `7192759`.
 
 ## A. Files changed

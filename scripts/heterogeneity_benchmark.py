@@ -13,7 +13,7 @@ H_G and H_iid are false whenever women differ.
 Reported: distribution over synthetic cohorts of the H_G Haflaga z and joint D_M, the
 H_G / H_W joint rejection rates at alpha = .05, and where the observed cohort falls.
 
-Usage: python scripts/heterogeneity_benchmark.py [R B]   (default R = 500, B = 2,000)
+Usage: python scripts/heterogeneity_benchmark.py [R B [seed]]   (default R = 500, B = 2,000, seed = 17)
 -> results/heterogeneity_benchmark.json
 """
 import json, os, sys
@@ -46,11 +46,12 @@ def one(H, wid, bounds, B, rng):
     return zG, dG, pG, dW, pW
 
 
-def main(R=500, B=2000):
-    out = dict(R=R, B=B, seed=SEED, generator="per-woman i.i.d. rounded normal (own mean, SD >= 0.3), own n_i")
+def main(R=500, B=2000, seed=SEED):
+    out = dict(R=R, B=B, seed=seed, generator="per-woman i.i.d. rounded normal (own mean, SD >= 0.3), own n_i",
+               numpy=np.__version__, bit_generator="PCG64")
     for name, (path, summ) in COHORTS.items():
         H, wid, bounds = load_data(os.path.join(ROOT, path))
-        rng = np.random.default_rng(SEED)
+        rng = np.random.default_rng(seed)
         res = np.array([one(synthetic(H, bounds, rng), wid, bounds, B, rng) for _ in range(R)])
         zG, dG, pG, dW, pW = res.T
         q = lambda x: [round(float(v), 2) for v in np.percentile(x, [2.5, 50, 97.5])]
@@ -69,4 +70,4 @@ def main(R=500, B=2000):
 
 
 if __name__ == "__main__":
-    main(*map(int, sys.argv[1:3])) if len(sys.argv) == 3 else main()
+    main(*map(int, sys.argv[1:4])) if len(sys.argv) in (3, 4) else main()

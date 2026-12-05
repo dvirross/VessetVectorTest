@@ -2,8 +2,8 @@
 
 **Purpose.** Verify that the Utah replication was preprocessed correctly, with emphasis on the
 assumptions behind the order of operations, and compare each decision with the one taken on the
-Marquette data, where the equivalent decisions shaped the whole analysis. Two independent read-only
-audits were run (one on the Marquette pipeline, one re-deriving the Utah pipeline from the raw deposit
+Marquette data, where the equivalent decisions shaped the whole analysis. Two separate read-only
+audits were run (both in an AI-assisted session, Claude Fable 5.1, the model family that wrote prepare_utah.py; the re-derivation code was not retained, so the audit is a comparison record, not a re-runnable check) (one on the Marquette pipeline, one re-deriving the Utah pipeline from the raw deposit
 without importing any project code), followed by a twelve-specification sensitivity analysis
 (`scripts/preprocessing_sensitivity.py` → `results/preprocessing_sensitivity.json`; B = 50,000,
 seed 17, same engine as the published analysis). This note extends the 2026-11-01 audit and the
@@ -82,7 +82,7 @@ five-pattern D_M with its Monte Carlo p. H_G and H_iid give p < .001 in every ro
 | also split at the abutting number jump (woman 517) | 270 / 270 / 2,135 | 41, 76, 35, 42, 41 | 10.06 / 9.53 / 1.19 | .922 | 1.11, 0.03, −0.16, 0.36, −0.10 | 1 |
 
 Together with SI Table S8 (all runs ≥ 5 within-run 1.11 / .943; pooled within-woman 1.19 / .923; all
-runs ≥ 3 1.43 / .843), the within-woman D_M ranges from 1.11 to 2.11 and its p from .49 to .94 across
+runs ≥ 3 1.43 / .843), the within-woman D_M ranges from 1.11 to 2.11 and its p from .485 to .94 across
 fifteen specifications; no marginal H_W test reaches Holm p < .68 in any of them. The specification that
 moves the result most is the Marquette-equivalent one (ignore gaps, recorded lengths), which creates
 artificial adjacency across 185 missing cycles and still leaves the count vector inside its conditional

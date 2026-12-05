@@ -204,12 +204,14 @@ def summarise_null(arr, obs, B=None, label=None, log=None):
     DM3, pj3, dm3, _ = mahalanobis_test(arr[:, SUBSPACE3], obs[SUBSPACE3])
     corr = np.corrcoef(arr.T)
     corr_off = corr.copy(); np.fill_diagonal(corr_off, 0)
+    # Monte Carlo p-values are stored unrounded: rounding to 4 dp would store the floor 1/(B+1) = 2e-5
+    # (and 2/(B+1)) as 0.0. Format at print time (fmt_p).
     out = dict(mean=mu.round(2).tolist(), sd=sd.round(2).tolist(), z=z.round(2).tolist(),
-               p_two=p.round(4).tolist(), p_upper=up.round(5).tolist(), p_lower=lo.round(5).tolist(),
+               p_two=p.tolist(), p_upper=up.round(5).tolist(), p_lower=lo.round(5).tolist(),
                n_ge_obs=n_ge, n_le_obs=n_le,
-               holm=adj.round(4).tolist(), DM=round(DM, 3), p_DM=round(pj, 4), n_exceed_DM=n_exc,
-               DM_split=round(DM_s, 3), p_DM_split=round(pj_s, 4),
-               DM3=round(DM3, 3), p_DM3=round(pj3, 4), n_exceed_DM3=int(np.count_nonzero(dm3 >= DM3)),
+               holm=adj.round(4).tolist(), DM=round(DM, 3), p_DM=float(pj), n_exceed_DM=n_exc,
+               DM_split=round(DM_s, 3), p_DM_split=float(pj_s),
+               DM3=round(DM3, 3), p_DM3=float(pj3), n_exceed_DM3=int(np.count_nonzero(dm3 >= DM3)),
                cond=round(float(np.linalg.cond(Sig)), 2), max_abs_corr=round(float(np.abs(corr_off).max()), 3),
                covariance=np.round(Sig, 3).tolist(), correlation=np.round(corr, 3).tolist(),
                pct95=np.percentile(arr, 95, axis=0).tolist(), pct975=np.percentile(arr, 97.5, axis=0).tolist())

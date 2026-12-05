@@ -1,6 +1,10 @@
 """Derive every reported statistic from results/null_replicates.npz.
 
 Prints a human-readable summary and writes results/summary.json.
+
+Usage: python scripts/postprocess.py [seed]
+  seed (default 17) seeds the three permutation streams of the pairwise analyses; it is
+  stored in summary.json together with a provenance block (scripts/provenance.py).
 """
 import sys, os, json
 import numpy as np
@@ -10,6 +14,9 @@ from itertools import combinations
 sys.path.insert(0, os.path.dirname(__file__))
 from patterns import (load_data, weekly_anchor_set, Counter, two_sided_p, WEEK_DILUG_ANCHORS,
                       mahalanobis_test, PATTERN_LABELS)
+from provenance import meta
+
+PAIR_SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 17   # pairwise permutation seed (paper: 17)
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 H, wid, bounds = load_data(os.path.join(ROOT, "data", "FilteredData.csv"))
@@ -154,9 +161,10 @@ print("LOO:", out["loo"])
 
 # ── pairwise rate-based Spearman with permutation p (B=50,000, seed 17) ───────
 rates = pw / n_i[:, None]
-rng = np.random.default_rng(17)
+rng = np.random.default_rng(PAIR_SEED)
 Bp = 50_000
 pairs = []
+p_raw = []   # unrounded permutation p for Holm (the stored p_perm is rounded to 4 dp)
 for (ja, la), (jb, lb) in combinations(enumerate(PATTERN_LABELS), 2):
     x, y = rates[:, ja], rates[:, jb]
     r_obs = stats.spearmanr(x, y)[0]
@@ -167,7 +175,8 @@ for (ja, la), (jb, lb) in combinations(enumerate(PATTERN_LABELS), 2):
     perms = np.array([np.dot(rxc, rng.permutation(ryc)) / denom for _ in range(Bp)])
     p = (np.count_nonzero(np.abs(perms) >= abs(r_obs) - 1e-12) + 1) / (Bp + 1)
     pairs.append(dict(pair=f"{la} x {lb}", r=round(float(r_obs), 2), p_perm=round(float(p), 4)))
-ph = holm([q["p_perm"] for q in pairs])
+    p_raw.append(float(p))
+ph = holm(p_raw)
 for q, h in zip(pairs, ph): q["p_holm"] = round(float(h), 3)
 pairs.sort(key=lambda q: q["p_perm"])
 out["pairwise_rate_spearman"] = pairs
@@ -176,7 +185,7 @@ for q in pairs: print(f"  {q['pair']:<32} r={q['r']:+.2f}  p_perm={q['p_perm']:.
 
 # follow-up robustness for the two structurally expected pairs: partial Spearman given n_i,
 # and permutation restricted to follow-up quintiles (breaks association, preserves rate~n_i)
-rng = np.random.default_rng(17)
+rng = np.random.default_rng(PAIR_SEED)
 strata = np.digitize(n_i, np.quantile(n_i, [.2, .4, .6, .8]))
 def strat_perm(y):
     out = y.copy()
@@ -202,7 +211,8 @@ print("\nFollow-up robustness:", fu)
 # binary robustness: Fisher exact + permutation of binary flags
 flags = (pw > 0).astype(int)
 binp = []
-rng = np.random.default_rng(17)
+bin_raw = []
+rng = np.random.default_rng(PAIR_SEED)
 for (ja, la), (jb, lb) in combinations(enumerate(PATTERN_LABELS), 2):
     x, y = flags[:, ja], flags[:, jb]
     ct = np.array([[((x==0)&(y==0)).sum(), ((x==0)&(y==1)).sum()], [((x==1)&(y==0)).sum(), ((x==1)&(y==1)).sum()]])
@@ -214,13 +224,17 @@ for (ja, la), (jb, lb) in combinations(enumerate(PATTERN_LABELS), 2):
         perms[r] = stats.chi2_contingency(ctp, correction=False)[0] if ctp.min() >= 0 else 0
     p = (np.count_nonzero(perms >= chi2 - 1e-12) + 1) / (Bp + 1)
     binp.append(dict(pair=f"{la} x {lb}", chi2=round(float(chi2), 2), p_perm=round(float(p), 4), p_fisher=round(float(stats.fisher_exact(ct)[1]), 4)))
-ph = holm([q["p_perm"] for q in binp])
+    bin_raw.append(float(p))
+ph = holm(bin_raw)
 for q, h in zip(binp, ph): q["p_holm"] = round(float(h), 3)
 binp.sort(key=lambda q: q["p_perm"])
 out["pairwise_binary"] = binp
 print("\nPairwise binary (chi2 perm):")
 for q in binp[:4]: print(f"  {q['pair']:<32} chi2={q['chi2']:.2f} p_perm={q['p_perm']:.4f} Holm={q['p_holm']:.3f} Fisher={q['p_fisher']:.4f}")
 
+out["pairwise_seed"] = PAIR_SEED
+out["provenance"] = meta(replicates_file="results/null_replicates.npz", replicates_seed=out["seed"], B=B,
+                         pairwise_seed=PAIR_SEED, pairwise_B=Bp)
 with open(os.path.join(ROOT, "results", "summary.json"), "w") as fh:
     json.dump(out, fh, indent=1)
 print("\nWrote results/summary.json")
