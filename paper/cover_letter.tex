@@ -73,10 +73,12 @@ why this contrast arises and what each null does and does not test. A compact
 simulation study reports the empirical size of every test used (including a split-batch
 check on the covariance estimate), the power of the within-woman tests against
 autoregressive and exact-repetition alternatives, and the sensitivity of the
-conclusions to unequal follow-up (truncation and leave-one-woman-out). The contrast
-reproduces in an independent, openly deposited Creighton Model cohort of 270 women and
-2,139 cycles analysed with the same code, seed and simulation sizes (global $\DM = 10.04$; within-woman
-$\DM = 1.22$, $p = .92$). An exploratory between-woman pairwise analysis is provided as
+conclusions to unequal follow-up (truncation and leave-one-woman-out). In an independent,
+openly deposited Creighton Model cohort of 270 women and 2,139 cycles, analysed with the
+same code, seed and simulation sizes, the global excess recurred, as between-woman
+heterogeneity alone predicts (global $\DM = 10.04$), and the counts again matched the
+within-woman null ($\DM = 1.22$, $p = .92$); the non-rejection under the within-woman
+null is the part of the result that replicates non-trivially. An exploratory between-woman pairwise analysis is provided as
 Supporting Information.
 
 \medskip
@@ -110,19 +112,22 @@ way of personal communication or unpublished observations or data, and no indivi
 are named in the Acknowledgments; no separate permissions are therefore required. The
 Acknowledgments disclose the use of AI tools during manuscript preparation (ChatGPT,
 GPT-5.6 Sol; Gemini Deep Research, Gemini 3.1 Pro; Perplexity Deep Thinking; and
-Claude/Claude Code, Claude Sonnet 4.6 and Claude Fable 5.1) for critical review, research
-support, editorial feedback, manuscript editing and code generation/refactoring, all
-reviewed and tested by the author.
+Claude/Claude Code, Claude Sonnet 4.6, Claude Fable 5.1 and Claude Opus 5.5) for critical
+review, research support, editorial feedback, drafting and editing of text, and writing
+and running analysis code, all reviewed and tested by the author.
 
 \textit{Ethics:} This study is a secondary analysis of a publicly archived, anonymised
 dataset (Fehring, 2012; collected in the trial of Fehring et al., 2013). IRB approval
 was obtained for the original data collection by the original investigators. No new data
-were collected and there was no direct patient contact in this study.
+were collected and there was no direct patient contact in this study. The replication
+cohort is a de-identified public deposit (Stanford \& Najmabadi, 2023) analysed as
+secondary data under its licence.
 
 \textit{Patient consent:} No new data were collected and there was no contact with
 participants. According to the archive record of the dataset (Fehring, 2012), the
 human-subject data were anonymised for dissemination and data reuse was agreed to by the
-participants in the original consent form.
+participants in the original consent form. For the replication deposit, the provider's
+documentation does not state the terms of participants' consent.
 
 \textit{Conflicts of interest:} The author declares no conflicts of interest.
 
@@ -143,7 +148,8 @@ All analysis code, the archived source file, the filtered dataset and the script
 derives it, and the cached Monte Carlo replicates needed to reproduce every number in
 the paper without re-simulation are publicly available at:
 \url{https://github.com/dvirross/VessetVectorTest}.\\
-The original dataset is archived at Marquette University e-Publications (Fehring, 2012):\\
+The original dataset is archived at Marquette University e-Publications (Fehring, 2012;
+licence CC BY-NC-ND 4.0):\\
 \url{https://epublications.marquette.edu/data_nfp/7/}.\\
 A Reproducible Research ZIP will be supplied at the revision stage.
 

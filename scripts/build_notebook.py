@@ -115,8 +115,8 @@ from matplotlib.patches import Patch
 ax.legend(handles=[Patch(color=C_CONCERN, label='$H = 29$ ($L = 28$) and $H = 31$ ($L = 30$): round-number cycle lengths'),
                    Patch(color=C_ANCHOR, label='$H = 30$ ($L = 29$): dominant Week-Dilug anchor (all 18 events)'),
                    Patch(color=C_PERM, label='Other values')], loc='upper right', fontsize=9, framealpha=0.95)
-ax.set_xlabel('Haflaga value $H_k = L_k + 1$ (days)'); ax.set_ylabel('Number of cycles')
-ax.set_title('Heaping diagnostic: counts decline smoothly through the round-number lengths and the Week-Dilug anchor', fontweight='bold', fontsize=11)
+ax.set_xlabel('Interval $H_k = L_k + 1$ (days)'); ax.set_ylabel('Number of cycles')
+ax.set_title('Heaping diagnostic: $H = 29$ is the mode; counts decline smoothly from 29 through the Week-Dilug anchor 30 to 31', fontweight='bold', fontsize=11)
 plt.tight_layout(); save('figA1_heaping_diagnostic'); plt.show()
 print({int(v): int(c) for v, c in zip(vals, cnts) if 27 <= v <= 32})
 """)

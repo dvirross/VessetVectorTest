@@ -1,0 +1,506 @@
+{
+ "labels": [
+  "Haflaga",
+  "Dilug",
+  "Week",
+  "Week-Dilug",
+  "Dilug-in-Dilug"
+ ],
+ "a_sd_gap": {
+  "marquette": {
+   "n_haflaga_women": 20,
+   "mean_sd_haflaga": 1.5378,
+   "n_no_event_women": 35,
+   "mean_sd_no_event": 3.1725,
+   "gap": {
+    "observed": -1.6347,
+    "null_mean": -1.5177,
+    "null_sd": 0.2483,
+    "null_95": [
+     -1.992,
+     -1.0165
+    ],
+    "p_two": 0.6409
+   },
+   "null_mean_n_haflaga_women": 27.4,
+   "null_mean_n_no_event_women": 30.9,
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  },
+  "utah": {
+   "n_haflaga_women": 38,
+   "mean_sd_haflaga": 1.8927,
+   "n_no_event_women": 122,
+   "mean_sd_no_event": 4.6319,
+   "gap": {
+    "observed": -2.7391,
+    "null_mean": -2.6514,
+    "null_sd": 0.2712,
+    "null_95": [
+     -3.1392,
+     -2.0636
+    ],
+    "p_two": 0.7821
+   },
+   "null_mean_n_haflaga_women": 33.3,
+   "null_mean_n_no_event_women": 123.9,
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  }
+ },
+ "b_spearman_obs_vs_expected": {
+  "marquette": {
+   "observed": 0.6143,
+   "null_mean": 0.6857,
+   "null_sd": 0.0453,
+   "null_95": [
+    0.5909,
+    0.768
+   ],
+   "p_two": 0.1288,
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  },
+  "utah": {
+   "observed": 0.6959,
+   "null_mean": 0.6535,
+   "null_sd": 0.0332,
+   "null_95": [
+    0.5856,
+    0.7155
+   ],
+   "p_two": 0.1916,
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  }
+ },
+ "c_equal_weight": {
+  "marquette": {
+   "rate_vector": {
+    "observed": [
+     0.01403,
+     0.03894,
+     0.01905,
+     0.01257,
+     0.01673
+    ],
+    "null_mean": [
+     0.01936,
+     0.04149,
+     0.02002,
+     0.01391,
+     0.02301
+    ],
+    "z": [
+     -1.7,
+     -0.52,
+     -0.37,
+     -0.62,
+     -1.71
+    ],
+    "p_two": [
+     0.0796,
+     0.6183,
+     0.7133,
+     0.5433,
+     0.0766
+    ],
+    "holm": [
+     0.383,
+     1.0,
+     1.0,
+     1.0,
+     0.383
+    ],
+    "DM": 2.758,
+    "p_DM": 0.1787
+   },
+   "total_rate": {
+    "observed": 0.1013,
+    "null_mean": 0.1178,
+    "null_sd": 0.0072,
+    "null_95": [
+     0.1039,
+     0.132
+    ],
+    "p_two": 0.0205,
+    "z": -2.29
+   },
+   "mean_per_woman_z": {
+    "observed": -0.2304,
+    "null_mean": -0.0,
+    "null_sd": 0.0924,
+    "null_95": [
+     -0.1782,
+     0.1836
+    ],
+    "p_two": 0.0111,
+    "n_women_used": 118
+   },
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  },
+  "utah": {
+   "rate_vector": {
+    "observed": [
+     0.01631,
+     0.03505,
+     0.01566,
+     0.01865,
+     0.01818
+    ],
+    "null_mean": [
+     0.01483,
+     0.03351,
+     0.01562,
+     0.0182,
+     0.01792
+    ],
+    "z": [
+     0.71,
+     0.43,
+     0.02,
+     0.22,
+     0.1
+    ],
+    "p_two": [
+     0.4794,
+     0.6625,
+     0.9717,
+     0.8276,
+     0.9105
+    ],
+    "holm": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "DM": 0.899,
+    "p_DM": 0.9771
+   },
+   "total_rate": {
+    "observed": 0.1038,
+    "null_mean": 0.1001,
+    "null_sd": 0.0053,
+    "null_95": [
+     0.0899,
+     0.1106
+    ],
+    "p_two": 0.4759,
+    "z": 0.71
+   },
+   "mean_per_woman_z": {
+    "observed": 0.0199,
+    "null_mean": 0.0,
+    "null_sd": 0.0617,
+    "null_95": [
+     -0.1182,
+     0.1225
+    ],
+    "p_two": 0.7361,
+    "n_women_used": 262
+   },
+   "B": 50000,
+   "seed": 17,
+   "source": "cached H_W per-woman replicates"
+  }
+ },
+ "e_icc": {
+  "marquette": {
+   "icc": 0.487,
+   "ci95": [
+    0.405,
+    0.547
+   ],
+   "n_boot": 2000,
+   "seed": 17,
+   "variable": "cycle length L (days)",
+   "estimator": "one-way random-effects ANOVA ICC(1), unbalanced n0; percentile interval from cluster (woman) bootstrap"
+  },
+  "utah": {
+   "icc": 0.438,
+   "ci95": [
+    0.33,
+    0.528
+   ],
+   "n_boot": 2000,
+   "seed": 17,
+   "variable": "cycle length L (days)",
+   "estimator": "one-way random-effects ANOVA ICC(1), unbalanced n0; percentile interval from cluster (woman) bootstrap"
+  }
+ },
+ "d_reproductive_category": {
+  "min5": {
+   "min_segment_cycles": 5,
+   "n_cycles_flagged": 46,
+   "n_women_flagged": 6,
+   "n_cycles": 1505,
+   "n_segments": 117,
+   "n_women": 114,
+   "observed": [
+    26,
+    61,
+    31,
+    18,
+    25
+   ],
+   "null_mean": [
+    30.86,
+    65.98,
+    33.66,
+    21.8,
+    37.78
+   ],
+   "null_sd": [
+    4.62,
+    7.29,
+    3.86,
+    3.27,
+    5.76
+   ],
+   "z": [
+    -1.05,
+    -0.68,
+    -0.69,
+    -1.16,
+    -2.22
+   ],
+   "p_two": [
+    0.3464,
+    0.5507,
+    0.579,
+    0.314,
+    0.0266
+   ],
+   "holm": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.133
+   ],
+   "DM": 2.991,
+   "p_DM": 0.1107
+  },
+  "all": {
+   "min_segment_cycles": 1,
+   "n_cycles_flagged": 46,
+   "n_women_flagged": 6,
+   "n_cycles": 1508,
+   "n_segments": 118,
+   "n_women": 115,
+   "observed": [
+    26,
+    61,
+    31,
+    18,
+    25
+   ],
+   "null_mean": [
+    30.83,
+    66.0,
+    33.63,
+    21.83,
+    37.78
+   ],
+   "null_sd": [
+    4.61,
+    7.29,
+    3.88,
+    3.29,
+    5.77
+   ],
+   "z": [
+    -1.05,
+    -0.69,
+    -0.68,
+    -1.16,
+    -2.21
+   ],
+   "p_two": [
+    0.3474,
+    0.541,
+    0.5868,
+    0.312,
+    0.0263
+   ],
+   "holm": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.131
+   ],
+   "DM": 3.019,
+   "p_DM": 0.1032
+  },
+  "seed": 17,
+  "B": 50000,
+  "null": "H_W within segment"
+ },
+ "f_seed_sensitivity": {
+  "B": 50000,
+  "generator": "scripts/rerun_nulls.py loop (perm_global, multinomial_iid, perm_within per replicate)",
+  "seed17_identical_to_cached_npz": true,
+  "per_seed": {
+   "17": {
+    "DM": 2.972,
+    "p_DM": 0.1146,
+    "p_two": [
+     0.2536,
+     0.4596,
+     0.7489,
+     0.3702,
+     0.0383
+    ],
+    "did_p": 0.0383,
+    "did_holm": 0.192,
+    "loo_joint_p_min": 0.0506,
+    "loo_joint_p_max": 0.2069,
+    "loo_n_joint_below_05": 0,
+    "loo_n_did_below_05": 114
+   },
+   "101": {
+    "DM": 2.963,
+    "p_DM": 0.1181,
+    "p_two": [
+     0.2588,
+     0.4544,
+     0.7529,
+     0.3678,
+     0.0412
+    ],
+    "did_p": 0.0412,
+    "did_holm": 0.206,
+    "loo_joint_p_min": 0.0499,
+    "loo_joint_p_max": 0.2076,
+    "loo_n_joint_below_05": 1,
+    "loo_n_did_below_05": 111
+   },
+   "202": {
+    "DM": 2.969,
+    "p_DM": 0.1154,
+    "p_two": [
+     0.2577,
+     0.4534,
+     0.7514,
+     0.3662,
+     0.0401
+    ],
+    "did_p": 0.0401,
+    "did_holm": 0.2,
+    "loo_joint_p_min": 0.0519,
+    "loo_joint_p_max": 0.2053,
+    "loo_n_joint_below_05": 0,
+    "loo_n_did_below_05": 112
+   },
+   "303": {
+    "DM": 2.977,
+    "p_DM": 0.1154,
+    "p_two": [
+     0.2562,
+     0.4572,
+     0.7523,
+     0.374,
+     0.04
+    ],
+    "did_p": 0.04,
+    "did_holm": 0.2,
+    "loo_joint_p_min": 0.0504,
+    "loo_joint_p_max": 0.2063,
+    "loo_n_joint_below_05": 0,
+    "loo_n_did_below_05": 111
+   },
+   "20261204": {
+    "DM": 2.974,
+    "p_DM": 0.115,
+    "p_two": [
+     0.2583,
+     0.4544,
+     0.7462,
+     0.3703,
+     0.0401
+    ],
+    "did_p": 0.0401,
+    "did_holm": 0.201,
+    "loo_joint_p_min": 0.0494,
+    "loo_joint_p_max": 0.2038,
+    "loo_n_joint_below_05": 1,
+    "loo_n_did_below_05": 110
+   }
+  }
+ },
+ "g_negative_ar1_power": {
+  "R": 400,
+  "B_IN": 2000,
+  "alpha": 0.05,
+  "design": "Marquette (scripts/sim_validation.py gen_ar1 + analyse_hw)",
+  "levels": [
+   {
+    "rho": -0.25,
+    "seed": 5025,
+    "joint_power": 0.2625,
+    "joint_mcse": 0.022,
+    "holm_any_power": 0.15,
+    "holm_mcse": 0.0179,
+    "marginal_power": [
+     0.08,
+     0.195,
+     0.0975,
+     0.0675,
+     0.11
+    ],
+    "obs_mean": [
+     26.56,
+     57.06,
+     26.25,
+     18.82,
+     34.21
+    ],
+    "null_mean": [
+     29.42,
+     65.61,
+     28.95,
+     21.12,
+     39.38
+    ]
+   },
+   {
+    "rho": -0.5,
+    "seed": 5050,
+    "joint_power": 0.8775,
+    "joint_mcse": 0.0164,
+    "holm_any_power": 0.6125,
+    "holm_mcse": 0.0244,
+    "marginal_power": [
+     0.1075,
+     0.705,
+     0.215,
+     0.255,
+     0.325
+    ],
+    "obs_mean": [
+     25.6,
+     47.69,
+     23.58,
+     16.36,
+     30.12
+    ],
+    "null_mean": [
+     29.42,
+     65.54,
+     28.63,
+     21.13,
+     39.48
+    ]
+   }
+  ]
+ }
+}

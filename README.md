@@ -105,6 +105,12 @@ https://github.com/dvirross/PhD, which `filter_raw.py` re-implements.
 
 ## Reproducing the analysis
 
+`./run_all.sh` runs the whole sequence below from the cached replicates (`./run_all.sh --full`
+also regenerates all Monte Carlo output). The pinned numerical versions in `requirements.txt`
+reproduced `results/summary.json` bit for bit on 2026-12-04 (Python 3.13.18). The code is not yet
+under an open licence (author decision pending); the Marquette data files carry their own
+CC BY-NC-ND 4.0 notice in `data/LICENSE-Marquette-data.md`.
+
 ```bash
 pip install -r requirements.txt
 python scripts/patterns.py data/FilteredData.csv      # verifies counting code, prints observed counts
@@ -116,6 +122,8 @@ python scripts/hcc_joint.py 50000 17                  # ~2 min: 6-component join
 python scripts/directional_ordering.py                # ~30 s: directional + generic ordering statistics under H_W, both cohorts (SI S7)
 python scripts/heterogeneity_benchmark.py             # ~30 min: heterogeneity-only synthetic cohorts (SI S8)
 python -I scripts/independent_check.py                # ~3 min: independent re-implementation, no project imports (SI S8)
+python scripts/review_followups.py                    # ~6 min: review follow-ups (SD selection null, Spearman null, equal weight,
+                                                      #   ReproductiveCategory, ICC, seed sensitivity, negative AR(1) power)
 python scripts/build_notebook.py                      # regenerates notebooks/analysis.ipynb from the builder
 (cd notebooks && jupyter nbconvert --to notebook --execute --inplace analysis.ipynb)   # ~10 min: executes it, regenerates figures
 python paper/figures/gen_consort_flow.py              # fig2

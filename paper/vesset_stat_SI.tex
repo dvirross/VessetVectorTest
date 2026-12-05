@@ -90,12 +90,13 @@ The joint test of the main article treats the five counts as one vector. The pai
 analysis asks a different and secondary question --- whether women who produce one
 pattern type tend to produce another --- as a consistency check against the relationships
 derived from the pattern definitions (main article, Section~2.2). Those relationships
-lead to two expectations: a positive Haflaga $\times$ Week-Dilug association, which is
-partly an arithmetic consequence of containment (every Haflaga sequence at a Week-Dilug
-anchor value $7n + 2$, here $H = 30$,
-contains a Week-Dilug event) rather than an empirical hypothesis, and a plausible but not
-entailed positive Haflaga $\times$ Dilug-in-Dilug association from polynomial proximity.
-No expectation is held for the other eight pairs, so the analysis is a consistency check,
+lead to three expectations: positive Haflaga $\times$ Week-Dilug and Haflaga $\times$
+Week associations, which are partly an arithmetic consequence of containment (every
+Haflaga sequence at a Week-Dilug anchor value $7n + 2$, here $H = 30$, contains a
+Week-Dilug event, and every one at a Week anchor $7n + 1$, here $H = 29$, contains a Week
+event) rather than empirical hypotheses, and a plausible but not entailed positive
+Haflaga $\times$ Dilug-in-Dilug association from polynomial proximity. No expectation is
+held for the other seven pairs, so the analysis is a consistency check,
 not a search.
 
 \subsection*{S1.2 Methods and rationale}
@@ -152,8 +153,10 @@ exact repetitions also tend to have a higher rate of second-order progressions, 
 which ($|d| = 1$ in 16 of 27) are near-constant sequences. Haflaga $\times$ Week-Dilug is
 positive, as containment requires, but does not survive correction ($r_s = 0.23$,
 $p_{\text{perm}} = .011$, Holm $p = .10$); only 3 of the 26 Haflaga sequences are at
-$H = 30$, so the guaranteed part of the association is small. The remaining eight pairs
-are null (all Holm $p = 1$), including Dilug $\times$ Week-Dilug, whose weak negative sign
+$H = 30$, so the guaranteed part of the association is small. Haflaga $\times$ Week,
+whose containment link covers 6 of the 26 Haflaga sequences ($H = 29$), is weakly positive
+($r_s = 0.10$, $p_{\text{perm}} = .277$, Holm $p = 1$). The remaining seven pairs are null
+(all Holm $p = 1$), including Dilug $\times$ Week-Dilug, whose weak negative sign
 ($r_s = -0.12$) is in the direction implied by their mutual exclusion but is not
 distinguishable from zero.
 
@@ -356,8 +359,11 @@ equals end $-$ start $+ 1$ for every cycle with a length; 2,557 of 2,743 within-
 successive pairs abut and 186 have a date gap, each coinciding with a jump in the cycle
 number (a cycle excluded in the source).
 
-The preprocessing rules, fixed before any pattern was counted, are implemented in
-\texttt{external\_replication/scripts/prepare\_utah.py}: (1) cycle length $L$ is the
+The preprocessing rules, specified on 16 September 2026 and revised in three documented
+respects before any null distribution was computed (the dated deviation log is in the
+replication folder's \texttt{reports} directory), are
+implemented in
+\nolinkurl{external_replication/scripts/prepare_utah.py}: (1) cycle length $L$ is the
 recorded length, $H = L + 1$; (2) the 180 conception cycles, all terminal and without a
 recorded length, are excluded, and 7 cycles flagged ``missing'' but with a recorded length
 matching the dates are kept; (3) a woman's record is split at every date gap (170 breaks
@@ -500,7 +506,7 @@ Support $18 \leq L \leq 54$      & 258 & 2,050 & (41, 76, 35, 42, 41) & 1.20 & $
 and $8.88$ ($\HI$), both $p < .001$.
 \end{table}
 
-\paragraph{Run selection.} The pre-specified rule keeps each woman's single longest run of
+\paragraph{Run selection.} The specified rule keeps each woman's single longest run of
 at least five consecutive cycles. Seven women have a second eligible run, so 37 cycles are
 discarded, and many shorter runs are excluded altogether. Three alternative specifications
 were analysed with the same functions, seed and $B$
@@ -536,6 +542,20 @@ All runs $\geq 3$, $\HW$ within run   & 440 & 392 & 2,739 & (46, 91, 45, 54, 43)
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Further preprocessing specifications.} In all, 17 Utah specifications were
+analysed: the six in Tables~\ref{tab:si-ext-sens} and~\ref{tab:si-ext-runs} and eleven
+further one-at-a-time variants (one pair combined) in
+\nolinkurl{external_replication/results/preprocessing_sensitivity.json}: another tie-break
+and the first instead of the longest eligible run; gap tolerances of 7 and 45 days; no gap
+split, with recorded or start-to-start lengths; dropping the cycles flagged ``missing'';
+runs of at least four cycles; dropping each woman's last recorded cycle, with and without
+gap splitting; and splitting also at cycle-number jumps. Across all 17 the $\HW$ joint
+$\DM$ lies between 1.11 and 2.11 ($p = .485$--$.943$) and $\HG$ is rejected in every one.
+The three lowest $\HW$ $p$-values ($.485$, $.639$, $.716$) all come from relaxing the gap
+rule; the lowest, ignoring gaps and using recorded lengths, reproduces the treatment of the
+Marquette data, whose archive has no dates, and is a comparability analysis rather than a
+robustness check. These variants, too, were analysed after the primary results were known.
 
 \subsection*{S4.4 Simulation validation}
 
@@ -659,9 +679,9 @@ Week $\times$ Dilug-in-Dilug       & $+.09$ & $.326$ & $1.00$ & $-.00$ & $.980$ 
 \label{sec:si-ext-dates}
 
 The main analysis was designed on the Marquette archive, which records cycle lengths but
-no dates, and the five-rule family was fixed accordingly: of the 17 rule types, the 11
-that depend on calendar dates or on the time of day of onset were out of reach (main
-article, Section~1). The Utah deposit, which was obtained only after that design was
+no dates, and the five-rule family was fixed accordingly: of the 17 rule types, the four
+that depend on calendar dates or on the time of day of onset were out of reach, as were
+the six that depend on bodily signs or events (main article, Section~1). The Utah deposit, which was obtained only after that design was
 complete, does record the start and end date of every cycle. In principle, therefore,
 the date-dependent rules could be evaluated in the Utah cohort within the same framework:
 Gregorian onset dates convert deterministically to the Hebrew calendar, the rules defined
@@ -724,8 +744,10 @@ events across women was compared with the null through the share of events held 
 $k$ most productive women \emph{of each replicate}, the Gini coefficient of per-woman
 totals, and the number of women with no event (Table~\ref{tab:si-conc}). In both
 cohorts the women who produce the most events are those whose multisets predict the
-most (rank correlation $0.61$ and $0.70$), no woman departs from her own null after
-multiplicity correction, and every concentration statistic lies at its null level. The
+most (rank correlation $0.61$ and $0.70$, against $\HW$ null means of $0.69$ and $0.65$, so
+these correlations show consistency with $\HW$ rather than identifying heterogeneity), no
+woman departs from her own null after multiplicity correction (many women, with few
+cycles or narrow multisets, cannot reach $p < .05$ at all), and every concentration statistic lies at its null level. The
 concentration of events in a minority of regular women, which the global nulls register
 as excess, is therefore what $\HW$ predicts woman by woman from the multisets alone.
 
@@ -770,8 +792,10 @@ Utah      & most regular tercile  & 90 & 741 & 0.52--1.77 & 2.00 & $.55$ & $.80$
  & \textbf{Marquette} (118 women) & \textbf{Utah} (270 women) \\
 \midrule
 Spearman $r_s$, observed vs expected per-woman total & $0.61$ & $0.70$ \\
+\quad same, $\HW$ null mean (95\% range; $p$) & $0.69$ ($0.59$--$0.77$; $.13$) & $0.65$ ($0.59$--$0.72$; $.19$) \\
 Overlap of top-5 / top-10 / top-20 sets & 4 / 7 / 12 & 3 / 4 / 8 \\
-Women with per-woman two-sided $p < .05$ (expected) & 1 (5.9) & 1 (13.5) \\
+Women with per-woman two-sided $p < .05$ (expected under $\HW$) & 1 (1.18) & 1 (1.44) \\
+Women whose own null cannot reach $p < .05$ & 13 & 114 \\
 Smallest Holm / Benjamini--Hochberg adjusted $p$ & 1.00 / 1.00 & 1.00 / 1.00 \\
 Per-woman $z$: mean (SD) & $-0.23$ (0.89) & $0.02$ (0.94) \\
 Share of events, top 6 women: observed vs null ($p$) & .238 vs .208 ($.11$) & .106 vs .110 ($.74$) \\
@@ -808,7 +832,7 @@ the directional statistics place the vector in the lower tail: 164 events observ
 193.2 expected ($z = -2.68$, two-sided $p = .008$) and $T_z = -5.65$ ($p = .008$). In the
 Utah cohort neither statistic departs from $\HW$ (235 events against 228.7, $p = .61$;
 $T_z = +1.34$, $p = .53$). The Marquette deficit is therefore an exploratory, post hoc
-finding that did not replicate. It is the opposite of the excess the rules presuppose, and
+finding that did not replicate. It is the opposite of the excess a persistence reading of the rules would predict, and
 its mechanism is not identified. The generic ordering statistics below show no matching
 departure in the Marquette data, and the proportion of equal consecutive intervals is only
 nominally lower than its null expectation.
@@ -858,8 +882,11 @@ consecutive intervals are more alike than random reorderings of the same values 
 $3.58$ days, Holm $p = .004$), and the second departure persists when the 18 women with any
 cycle outside 18--54 days are removed (Holm $p = .017$). Exact repetition, however, is not
 more frequent than under $\HW$ ($P(\Delta H = 0)$: $.148$ against $.142$, $p = .43$), and the
-five vesset counts are at their conditional null (main article, Section~4.6). The Utah data
-therefore contain genuine within-woman ordering structure, detectable by the same
+five vesset counts are at their conditional null (main article, Section~4.6). The $r_1$
+departure rests on the sum-of-squares weighting, in which the most variable women dominate
+the denominator, and is the less robust of the two; the departure in
+$\overline{|\Delta H|}$ carries the conclusion. The Utah data therefore contain
+within-woman ordering structure at lag 1, detectable by the same
 permutation null, that does not translate into additional rule-defined events. This
 illustrates concretely the main article's caveat that the $\HW$ non-rejection for the
 vesset counts is not evidence of serial independence. It also locates the observed
@@ -909,13 +936,20 @@ false whenever women differ (Table~\ref{tab:si-benchmark}).
 
 Every synthetic cohort rejected $\HG$, with Haflaga $z$ comparable to or larger than the
 observed values, while $\HW$ was rejected at about the nominal rate (Marquette $7.2\%$,
-Monte Carlo SE $1.2\%$; a further 300 cohorts with another seed gave $3.7\%$; Utah $5.2\%$).
+Monte Carlo SE $1.2\%$; Utah $5.2\%$).
 The global contrast is therefore expected in any cohort with between-woman heterogeneity in
-regularity, which is well documented (Harlow et al., 2000; Dasharathy et al., 2012), and its recurrence
+regularity, which is well documented (Harlow et al., 2000), and its recurrence
 in the Utah cohort is not independent evidence. The observed Utah Haflaga $z_G = 8.33$ lies
 at the centre of its benchmark distribution (median $8.15$); the Marquette value, $4.50$,
 lies below the median ($6.41$), consistent with its within-woman deficit
-(Section~\ref{sec:si-directional}). What the replication tests non-trivially is the
+(Section~\ref{sec:si-directional}). On the joint global statistic the Marquette cohort lies
+outside the benchmark: its $\DM = 5.07$ under $\HG$ is below the benchmark's 2.5\% quantile
+(6.14; median 8.55), whereas the Utah value (10.04) is inside its range (7.84--13.79). These
+placements depend on the rounded-normal generator, which does not reproduce each woman's
+exact multiset; referring the observed Haflaga $z_G$ instead to the cached $\HW$ replicates,
+which preserve every multiset, gives medians of $6.33$ (Marquette) and $6.87$ (Utah) and
+places the observed values at the 9th--13th and 84th--89th percentiles (ranges reflect
+ties). What the replication tests non-trivially is the
 within-woman result, and that result is a non-rejection, with the power limits of
 Section~S4.4.
 
@@ -924,7 +958,10 @@ the same counting module, so an error in it would be shared. The five rules, the
 $\HW$ nulls and the joint statistic were therefore re-implemented without importing any
 project code (plain Python from the definitions of Section~2.1 of the main article,
 Python's own random number generator, seed 2026, $B = 20{,}000$; script
-\nolinkurl{scripts/independent_check.py}). The observed counts are identical and the joint
+\nolinkurl{scripts/independent_check.py}). The re-implementation is independent in code
+only: it was written with the same AI assistant (Claude Opus 5.5) from the same rule text,
+reads the same preprocessed files, and therefore cannot detect an error in the rule
+definitions or the preprocessing. The observed counts are identical and the joint
 statistics agree with the main analysis to Monte Carlo accuracy (Table~\ref{tab:si-benchmark}).
 The preprocessing of the Utah deposit was checked separately (Table~\ref{tab:si-ext-runs}).
 
@@ -943,7 +980,7 @@ The preprocessing of the Utah deposit was checked separately (Table~\ref{tab:si-
 \midrule
 Haflaga $z_G$, observed & $4.50$ & $8.33$ \\
 Haflaga $z_G$, benchmark median (range) & $6.41$ ($3.36$--$10.1$) & $8.15$ ($4.84$--$11.5$) \\
-$\DM$ under $\HG$, benchmark median & $8.55$ & $10.9$ \\
+$\DM$ under $\HG$, observed / benchmark median (range) & $5.07$ / $8.55$ ($6.14$--$11.5$) & $10.04$ / $10.9$ ($7.84$--$13.8$) \\
 Rejection of $\HG$ / $\HW$ (joint test) & $1.00$ / $.072$ & $1.00$ / $.052$ \\
 \midrule
 $\HG$: main pipeline / independent & $5.07$ ($<.001$) / $5.08$ ($<.001$) & $10.04$ ($<.001$) / $10.00$ ($<.001$) \\

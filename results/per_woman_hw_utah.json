@@ -284,7 +284,8 @@
  "top20_overlap": 8,
  "per_woman": {
   "n_p_below_05": 1,
-  "expected_below_05": 13.5,
+  "expected_below_05_HW": 1.44,
+  "n_cannot_reach_05": 114,
   "min_holm": 1.0,
   "min_bh": 1.0,
   "z_mean": 0.019,

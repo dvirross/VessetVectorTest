@@ -9,7 +9,11 @@ B. Concentration of events among women: are the women who produce the most event
    data also the ones expected to under H_W?  (i) Spearman correlation across women between
    observed event totals and H_W expected totals; (ii) overlap of the top-k sets;
    (iii) per-woman two-sided Monte Carlo p for her total, with the count of women below .05
-   compared with the null expectation and Holm/BH corrections; (iv) a concentration statistic,
+   compared with its H_W expectation and Holm/BH corrections. The expectation is NOT 0.05 x n_women:
+   per-woman totals are discrete and many women cannot reach p < .05 at all. It is computed from the
+   cached replicates as sum_i P_W(p_i(T_i) < .05), where T_i is woman i's replicate total and p_i(.)
+   the same two-sided Monte Carlo p used for her observed total; n_cannot_reach_05 counts women whose
+   smallest p over the support of her replicate totals is >= .05; (iv) a concentration statistic,
    the share of all events held by the top-k women *of each replicate*, compared with the
    observed share (two-sided Monte Carlo p).
 
@@ -87,9 +91,16 @@ def run(DATA, NPZ, OUT=None):
     # per-woman two-sided p for her own total
     p_w = np.array([two_sided_p(tot_r[:, i], tot_o[i]) for i in range(n_w)])
     z_w = np.where(sd_wn > 0, (tot_o - mu_w) / np.where(sd_wn > 0, sd_wn, 1), 0.0)
-    n05 = int((p_w < .05).sum()); print(f"  women with per-woman two-sided p < .05: {n05} of {n_w} (null expectation ~{0.05*n_w:.1f}); min Holm {holm_adjust(p_w).min():.3f}, min BH q {bh(p_w).min():.3f}")
+    # H_W expectation of the number of women with p < .05, and women who cannot reach .05
+    exp05 = 0.0; n_cannot = 0
+    for i in range(n_w):
+        v, c = np.unique(tot_r[:, i], return_counts=True)
+        pv = np.array([two_sided_p(tot_r[:, i], x) for x in v])
+        exp05 += c[pv < .05].sum() / B
+        n_cannot += int(pv.min() >= .05)
+    n05 = int((p_w < .05).sum()); print(f"  women with per-woman two-sided p < .05: {n05} of {n_w} (H_W expectation {exp05:.2f}; {n_cannot} women cannot reach p < .05); min Holm {holm_adjust(p_w).min():.3f}, min BH q {bh(p_w).min():.3f}")
     print(f"  per-woman z: mean {z_w.mean():.3f}, SD {z_w.std(ddof=1):.3f}, max {z_w.max():.2f}, min {z_w.min():.2f}; women with z > 2: {(z_w>2).sum()}, z < -2: {(z_w<-2).sum()}")
-    out["per_woman"] = dict(n_p_below_05=n05, expected_below_05=round(0.05 * n_w, 1), min_holm=round(float(holm_adjust(p_w).min()), 3), min_bh=round(float(bh(p_w).min()), 3),
+    out["per_woman"] = dict(n_p_below_05=n05, expected_below_05_HW=round(float(exp05), 2), n_cannot_reach_05=n_cannot, min_holm=round(float(holm_adjust(p_w).min()), 3), min_bh=round(float(bh(p_w).min()), 3),
                             z_mean=round(float(z_w.mean()), 3), z_sd=round(float(z_w.std(ddof=1)), 3), z_max=round(float(z_w.max()), 2), z_min=round(float(z_w.min()), 2),
                             n_z_gt2=int((z_w > 2).sum()), n_z_lt_m2=int((z_w < -2).sum()))
     # top women table
