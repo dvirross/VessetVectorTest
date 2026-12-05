@@ -189,11 +189,13 @@ menstruation from patterns in her prior cycle history; the anticipatory rules --
 \textit{halachic vesset rules} (\textit{vesset}: menstruation) --- govern abstinence
 obligations within \textit{taharat hamishpacha}, the laws of family purity. Each rule
 defines an exact arithmetic event in the sequence of inter-menstrual intervals. Of the 17
-rule types in the halachic literature, six depend on bodily signs or events and four on
-calendar dates or the time of day, which standard cycle records do not contain; the
-remaining seven are defined on interval lengths. Counting ascending and descending Dilug
-as one pattern, and taking the repeating rule (\textit{chozer chalila}) in its Haflaga
-form, gives the six patterns computable from interval lengths alone.
+rule types in the halachic literature, 11 cannot be computed from cycle lengths, which is
+all that standard cycle records contain: five require calendar dates or the time of day of
+onset, among them the repeating rule (\textit{dilug chozer chalila}), which the
+\textit{Shulchan Arukh} defines on dates of the month (Yoreh De'ah 189:8), and six require
+records of bodily signs or events. The remaining six are computable from interval lengths
+alone, counting ascending and descending Dilug as one type and the repeating rule in its
+interval form.
 Despite centuries of practical application and the availability of longitudinal cycle
 datasets, we are not aware of any formal randomisation-based test of whether the
 frequency of these events in empirical data departs from what chance would produce; a
@@ -247,8 +249,9 @@ day of menstruation $k+1$; in halachic terminology this quantity is the \textit{
 and we follow that convention for its value \citep{ross2026statistical}. Throughout,
 ``interval'' denotes $H_k$, and the capitalised pattern name \textit{Haflaga} below
 denotes the rule that three consecutive intervals are equal. The rules are codified in
-the \textit{Shulchan Arukh}, Yoreh De'ah 189 (the Haflaga rule at 189:2). The five rule
-types analysed here are:
+the \textit{Shulchan Arukh}, Yoreh De'ah 189 (Haflaga at 189:2, Dilug at 189:5, Week at
+189:6; Lemberg 1888 printing); Week-Dilug and Dilug-in-Dilug are not stated there
+explicitly and are discussed by later authorities. The five rule types analysed here are:
 
 \begin{description}
   \item[\textit{Haflaga.}] $H_k = H_{k-1} = H_{k-2}$: three or more consecutive equal
@@ -1140,13 +1143,13 @@ distribution of intervals declines smoothly through the dominant Week-Dilug anch
 $30$: 175; $31$: 141; Figure~\ref{fig:heaping}), so the Week-Dilug count does not appear
 to reflect digit preference; no formal test of heaping was performed. Onset time of day
 is not recorded, so some events may be misclassified relative to the halachic requirement
-of a common onset period; a shift that is constant within a woman leaves her multiset and
+of a common onset period (day or night; Yoreh De'ah 189:13); a shift that is constant within a woman leaves her multiset and
 hence the $\HW$ analysis unchanged, but shifts that vary within a woman break exact
 equalities at random, lower the power of the $\HW$ tests and so bias them toward
 non-rejection; the power study assumes error-free onset days.
 
 \paragraph{Scope.}
-Calendar dates are absent from the Marquette archive, precluding the four rule types
+Calendar dates are absent from the Marquette archive, precluding the five rule types
 that depend on dates or the time of day; the Utah deposit records dates but not the time of day of onset, and the
 date-dependent rules were not evaluated there (Supporting Information, Section~S4.7).
 Body-sign patterns (\textit{vesset haguf}) are invisible to cycle-length data. The sixth
@@ -1264,7 +1267,8 @@ verifies that its output is identical to the released filtered file; no cycle-le
 criterion is applied, all archived lengths already lying between 18 and 54 days. The
 copy of the archived source file used by the author (\texttt{data/RawData.csv}) and the
 original filtering notebook are included in the code release with the archive's licence
-notice; the archive itself is
+notice; both data files are shared unmodified, in whole and in part, for non-commercial
+purposes as that licence permits. The archive itself is
 available from the Marquette repository cited above. Women retained
 in the filtered file have between 5 and 45 consecutive recorded cycles, and every
 retained woman's cycle numbering is contiguous.
