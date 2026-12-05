@@ -210,7 +210,7 @@ Dilug-in-Dilug (unadjusted $0.269$) and $0.239$ for Haflaga $\times$ Week-Dilug
 only among women in the same follow-up quintile (strata of 24, 8, 31, 27 and 28 women)
 preserves each rate's dependence on $n_i$ while breaking the association between
 patterns; the resulting two-sided $p$-values are $.0046$ for Haflaga $\times$
-Dilug-in-Dilug (unrestricted $.0036$) and $.0097$ for Haflaga $\times$ Week-Dilug
+Dilug-in-Dilug (unrestricted $.0038$) and $.0097$ for Haflaga $\times$ Week-Dilug
 (unrestricted $.0113$). The exploratory conclusions are therefore not an artefact of
 unequal follow-up. These checks are reported as robustness diagnostics for an
 exploratory analysis, not as an additional primary result.
@@ -315,7 +315,7 @@ component but caused no numerical difficulty.
 \midrule
 $\HG$  & 5.07 & $.0002$ & 5.07 & $.0005$ & 5.07, $.0005$ \\
 $\HI$  & 4.87 & $.0003$ & 4.87 & $.0007$ & 4.87, $.0007$ \\
-$\HW$  & 2.97 & $.115$  & 2.98 & $.139$  & 3.00, $.132$ \\
+$\HW$  & 2.97 & $.115$  & 2.97 & $.139$  & 3.00, $.132$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -575,7 +575,7 @@ $\HW$ & .045, .042, .044, .029, .035 & .032 & .050 & .051 \\
 \toprule
 \textbf{Alternative} & \textbf{Haf} & \textbf{Dil} & \textbf{Wk} & \textbf{W-D} & \textbf{DiD} & \textbf{Holm-any} & \textbf{Joint} \\
 \midrule
-AR(1) $\rho = 0$      & .030 & .048 & .035 & .032 & .035 & .030 & .045 \\
+AR(1) $\rho = 0$      & .030 & .048 & .035 & .032 & .035 & .028 & .048 \\
 $\rho = .25$          & .135 & .278 & .110 & .105 & .132 & .220 & .455 \\
 $\rho = .50$          & .682 & .818 & .358 & .300 & .465 & .885 & .995 \\
 $\rho = .75$          & 1.00 & .992 & .778 & .698 & .585 & 1.00 & 1.00 \\
@@ -599,7 +599,7 @@ heterogeneity produces a larger global displacement there.
 \begin{table}[!htbp]
 \centering
 \caption{Decomposition $z_G = \text{gap} + \text{residual}$, with
-  gap $= (\mu_W - \mu_G)/\sigma_G$ and residual $= (O - \mu_W)/\sigma_G$.}
+  gap $= (\mu_W - \mu_G)/\sigma_G$ and residual $= (O - \mu_W)/\sigma_G$, each rounded from the unrounded replicate moments, so a row may differ from $z_G$ by .01.}
 \label{tab:si-ext-dec}
 \smallskip
 \small
@@ -608,11 +608,11 @@ heterogeneity produces a larger global displacement there.
  & \multicolumn{3}{c}{\textbf{Marquette}} & \multicolumn{3}{c}{\textbf{Utah}} \\
 \textbf{Pattern} & \textbf{gap} & \textbf{residual} & $\mathbf{z_G}$ & \textbf{gap} & \textbf{residual} & $\mathbf{z_G}$ \\
 \midrule
-Haflaga        & 6.28 & $-1.79$ & $4.50$  & 6.76 & $+1.57$ & $8.33$ \\
+Haflaga        & 6.29 & $-1.79$ & $4.50$  & 6.75 & $+1.57$ & $8.33$ \\
 Dilug          & 2.76 & $-0.92$ & $1.84$  & 2.97 & $+0.04$ & $3.01$ \\
 Week           & 1.69 & $-0.45$ & $1.24$  & 2.04 & $-0.15$ & $1.89$ \\
 Week-Dilug     & 1.47 & $-1.05$ & $0.42$  & 2.82 & $+0.41$ & $3.23$ \\
-Dilug-in-Dilug & 2.39 & $-2.42$ & $-0.03$ & 2.86 & $-0.10$ & $2.76$ \\
+Dilug-in-Dilug & 2.39 & $-2.42$ & $-0.03$ & 2.86 & $-0.09$ & $2.76$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -626,7 +626,7 @@ non-null pair in the Utah cohort is Haflaga $\times$ Week ($r_s = .27$, $p = .00
 $p = .001$; binary version $\chi^2 = 19.9$, Holm $p = .001$); a Haflaga run at a Week anchor
 value necessarily produces a Week event, so this association is partly structural, in the
 same way as a Haflaga run at a Week-Dilug anchor $\subseteq$ Week-Dilug. The 38 women with a Haflaga event had a mean
-within-woman SD of $H$ of 1.89 (SD across women 1.37) against 4.61 (4.47) for the 122 women
+within-woman SD of $H$ of 1.89 (SD across women 1.37) against 4.63 (4.51) for the 122 women
 with no event of any type, a difference expected by construction.
 
 \begin{table}[!htbp]
