@@ -74,7 +74,7 @@ also state that extensive simulation work belongs in the online Supporting Infor
 | No absolute paths, no dead code | No absolute paths found in `scripts/` | Dead-code sweep at ZIP time |
 | Data open, synthetic, or given privately to the RR editors | Marquette files omitted from the ZIP (licence); archive link + `filter_raw.py` | **Gap**: decide between (a) offering the RR editors a private copy, stated in the cover letter, and (b) adding a synthetic Marquette-shaped file. (a) is simpler and keeps the CC BY-NC-ND reading |
 | GitHub only with the commit named in the paper | Zenodo DOI outstanding | Already on the pre-submission list |
-| Related work uploaded as "Supplementary material NOT for publication" | Cover letter says "supplementary material for review only" | Use the portal's exact category at upload |
+| Related work uploaded as "Supplementary material for review only" (current guidelines; the 2020 wording differed) | Cover letter uses the same words | Select that designation at upload |
 | Co-author tests on another machine | Single author | Fresh-clone test as a substitute |
 
 ## 5. Items not read (blocked) that the author could obtain
@@ -87,7 +87,97 @@ also state that extensive simulation work belongs in the online Supporting Infor
 | Annual editorials 2017/2018/2019 | Case Study numbers, desk-rejection process | doi:10.1002/bimj.201800047, 10.1002/bimj.201900069, 10.1002/bimj.202000074 |
 | Southampton ePrints PDF (possibly a Böhning editorial) | Editor's view of scope | https://eprints.soton.ac.uk/422213/1/Dankmar.pdf |
 
-## 6. Bottom line
+## 6. Verified from documents supplied by the author (2026-12-06)
+
+The author downloaded the blocked items. They were read in full and not committed
+(copyright): the current BJ author-guidelines page, Hothorn, Held & Friede 2009, Hofner,
+Schmid & Edler 2016, and the annual editorials for 2017, 2018 and 2019. The Southampton
+PDF is a preprint of the 2017 editorial.
+
+**Author guidelines (current page):**
+- **Article type.** The scope text quoted in Section 2 is confirmed verbatim. The Case
+  Study row reads: "detailed presentation of a particular analysis within a real-world
+  context". The recommended word count is 4,500, as a recommendation rather than a maximum.
+  The abstract is unstructured. A Data Availability Statement and an **IRB statement** are
+  required. The manuscript has both: its Ethics Statement cites the approval of the
+  original trial by the Marquette IRB.
+- **Overlap.** "Manuscripts are accepted for consideration with the understanding that they
+  are not identical or similar to papers already published … In such a case, the
+  manuscript will be rejected." Closely related work must be made clear "in both the cover
+  letter and the manuscript". Both are now done (g16, 2026-12-06). The journal runs
+  iThenticate CrossCheck for overlapping text. Text reused from the dissertation or the
+  B.D.D. article would be flagged, but both are in Hebrew, so verbatim overlap is unlikely.
+- **Cover-letter statements required:**
+  - author concurrence;
+  - funding;
+  - concurrence of persons cited;
+  - not under consideration elsewhere and not to be published elsewhere within one year;
+  - ethics approval and consent;
+  - conflicts of interest;
+  - related unpublished work uploaded for review only.
+
+  All are present in `paper/cover_letter.tex`.
+- **Data, the new and important point.** "It is mandatory that results reported in the
+  manuscript coincide with results produced by the software code submitted. If submission
+  or publication of a data set is not possible due to privacy regulations, authors are
+  expected to submit a simulated or anonymized version … **Case study data are generally
+  expected to be published in their original form.**" The exception named is privacy. The
+  Marquette constraint is a licence (CC BY-NC-ND), not privacy. The current plan to omit
+  the Marquette files from the ZIP therefore needs an explicit justification. Options
+  (author decision):
+  - (a) state in the cover letter and README that the data are already published in
+    original form in the Marquette archive, give the link and `filter_raw.py`, and offer
+    the RR editors a private copy;
+  - (b) include `RawData.csv` in the ZIP, accepting the non-commercial-licence question of
+    publisher hosting;
+  - (c) ask the Marquette archive for permission to host the files as Supporting
+    Information.
+- **Upload format.** For LaTeX, upload the PDF as the main document plus "LaTeX source
+  files". The ZIP goes in at revision as "Data and Software". The checklist is mandatory.
+  A manuscript can be sent back if the English is poor.
+
+**What the RR check finds (Hofner et al. 2016: 56 accepted papers, March 2014 to February 2015):**
+- **Frequency of problems.** At some stage, the code could not be run in 67.9% of cases, and
+  the results were not fully reproduced in 91.1%.
+- **Effect on results.** In more than 95% of cases, neither the data analyses nor the
+  simulation results had to be corrected as a consequence of the check.
+- **Rounds and time.** The check took on average two RR revisions; 28.6% needed more than
+  two. The median was 46 days from provisional acceptance.
+- **Most frequent issues:**
+  - missing README: 80.4%;
+  - not all tables or figures reproduced: 51.8%;
+  - missing data or code: 44.6%;
+  - code and paper difficult to match: 41.1%;
+  - poor documentation: 41.1%;
+  - no seed: 25.0%;
+  - absolute paths: 17.9%;
+  - too many files or difficult file names: 10.7%.
+- **README contents expected:** the files provided, the prerequisites, how to run the
+  code, **an e-mail address for questions and bug reports**, and the tested hardware and
+  software configuration. Code should also run in a fresh environment, without
+  intermediate results present only on the author's machine.
+- **Effect on acceptance.** Code checks "usually do not affect the acceptance of the
+  manuscript". Reviewers may still count available code "as a huge plus".
+
+**Journal statistics (annual editorials):**
+
+| Year | Submissions | Case Studies | Rejection rate | Immediate rejects |
+|---|---|---|---|---|
+| 2017 | 328 | 3 | 50% | 3 |
+| 2018 | 390 | 5 | about 59% | 12 (3.1%) |
+| 2019 | 400 | 5 | about 64% | 11 (2.8%) |
+
+- Median time to first decision was 48–50 days in 2015–2017. The editors keep it lowest for
+  "papers with evident problems in the requirements … explicitly mentioned in the scope
+  and aims". This replaces the SciRev estimate (n = 2) as the better guide.
+- "Reject" (as opposed to "Immediate reject") may follow an assessment by an Associate
+  Editor without a standard review.
+
+**Additional repository gaps from these documents:**
+- (i) The README has no contact e-mail and no tested-configuration line.
+- (ii) The data route above.
+
+## 7. Bottom line
 
 The scan finds no evidence of reviewer demands that the manuscript does not already meet on
 substance. The two practical risks it confirms are:
