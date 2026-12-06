@@ -1519,5 +1519,83 @@
    20261204
   ],
   "seed17_identical_to_cached_npz": true
+ },
+ "l_long_cycle_check": {
+  "n_cycles": 1554,
+  "max_ratio": 1.66,
+  "n_ratio_ge": {
+   "1.4": 7,
+   "1.5": 3,
+   "1.6": 1,
+   "1.7": 0,
+   "1.8": 0
+  },
+  "n_women_median_le_27": 39,
+  "note": "a doubled cycle fits the archive's 18-54-day range only for women with median length <= 27",
+  "top": [
+   {
+    "woman": "nfp8298",
+    "cycle": 9,
+    "L": 48,
+    "median_other": 29.0,
+    "ratio": 1.66,
+    "ovulation_day": 20,
+    "luteal": 18
+   },
+   {
+    "woman": "nfp8324",
+    "cycle": 7,
+    "L": 51,
+    "median_other": 32.0,
+    "ratio": 1.59,
+    "ovulation_day": 10,
+    "luteal": 41
+   },
+   {
+    "woman": "nfp8298",
+    "cycle": 6,
+    "L": 44,
+    "median_other": 29.0,
+    "ratio": 1.52,
+    "ovulation_day": 29,
+    "luteal": 15
+   },
+   {
+    "woman": "nfp8290",
+    "cycle": 12,
+    "L": 40,
+    "median_other": 27.0,
+    "ratio": 1.48,
+    "ovulation_day": null,
+    "luteal": null
+   },
+   {
+    "woman": "nfp8143",
+    "cycle": 11,
+    "L": 54,
+    "median_other": 36.5,
+    "ratio": 1.48,
+    "ovulation_day": null,
+    "luteal": null
+   },
+   {
+    "woman": "nfp8334",
+    "cycle": 10,
+    "L": 40,
+    "median_other": 28.5,
+    "ratio": 1.4,
+    "ovulation_day": 27,
+    "luteal": 13
+   },
+   {
+    "woman": "nfp8322",
+    "cycle": 11,
+    "L": 49,
+    "median_other": 35.0,
+    "ratio": 1.4,
+    "ovulation_day": 17,
+    "luteal": 32
+   }
+  ]
  }
 }

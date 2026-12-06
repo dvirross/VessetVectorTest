@@ -198,9 +198,11 @@ alone, counting ascending and descending Dilug as one type and the repeating rul
 interval form.
 Despite centuries of practical application and the availability of longitudinal cycle
 datasets, we are not aware of any formal randomisation-based test of whether the
-frequency of these events in empirical data departs from what chance would produce; a
+frequency of these events in empirical data departs from what chance would produce, other
+than the pooled multinomial test in the author's dissertation, on which the present
+analysis builds; a
 search of the halachic and biostatistical literatures conducted for the author's
-dissertation and repeated in September 2026 found none (Supporting Information,
+dissertation and repeated in September 2026 found no other (Supporting Information,
 Section~S2).
 
 From a statistical point of view the question is a case of a general problem: testing
@@ -361,7 +363,13 @@ each woman's own values.
 We analysed the publicly archived longitudinal dataset of \citet{fehring2012data},
 collected in a randomised trial of two Internet-supported fertility-awareness-based
 methods of family planning \citep{fehring2013}; we refer to the participants as natural
-family planning (NFP) users. The archived file contains 1,665 cycles from 159 women.
+family planning (NFP) users. The archive is a subset of the trial, which randomised 581
+couples and analysed about 360 women who provided at least one complete cycle (more than
+2,600 cycles; \citealp{fehring2013}); how the 159 archived women were selected is not
+documented. The archived file contains 1,665 cycles from 159 women. The same archive was
+analysed in the author's dissertation, where the five pooled counts were first tested
+against the multinomial null, and in the \textit{B.D.D.} article (with an earlier filter:
+121 women, 1,566 cycles).
 Every recorded cycle length in it lies between 18 and 54 days and none is missing, so no
 cycle-length criterion was applied by us; whether the archive itself was restricted to
 this range by the original investigators is not documented in the materials available
@@ -1180,6 +1188,13 @@ of a common onset period (day or night; Yoreh De'ah 189:13); a shift that is con
 hence the $\HW$ analysis unchanged, but shifts that vary within a woman break exact
 equalities at random, lower the power of the $\HW$ tests and so bias them toward
 non-rejection; the power study assumes error-free onset days.
+Participants charted daily in an online system, and research assistants transcribed the
+charts \citep{fehring2013}, so the numbered cycles are presumably consecutive; this
+cannot be verified, because the archive contains no dates and an incomplete or uncharted
+cycle between two numbered records would not be visible. In the dated Utah deposit, also
+charted daily, 6.8\% of successive pairs span such a gap, and treating them as adjacent,
+as the Marquette data require, still leaves the within-woman null unrejected (Supporting
+Information, Section~S4.3).
 
 \paragraph{Scope.}
 Calendar dates are absent from the Marquette archive, precluding the five rule types
@@ -1244,9 +1259,9 @@ follow-up. The results are consistent with
 between-woman heterogeneity in regularity generating the global excess and provide no
 evidence that within-woman ordering adds rule-defined events; they do not establish the
 absence of serial dependence, and they say nothing about the forecasting value of the
-rules, which is the subject of ongoing work. We are not aware of an earlier formal
-randomisation-based test of the halachic vesset rules on empirical data (Supporting
-Information, Section~S2). The general
+rules, which is the subject of ongoing work. We are not aware of an earlier within-woman
+(conditional) randomisation test of the halachic vesset rules (Supporting Information,
+Section~S2). The general
 lesson is that for rule-defined counts in clustered longitudinal sequences the choice of
 exchangeability null is the analysis, and that a within-subject conditional null should
 be reported alongside any pooled one.

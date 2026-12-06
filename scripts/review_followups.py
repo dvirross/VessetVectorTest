@@ -61,6 +61,7 @@ Usage (from the repository root):
   python scripts/review_followups.py g --R 200 --BIN 1000   # reduced power run
   python scripts/review_followups.py h i j           # blocks added after the author-accepted 2026-12-05 review
   python scripts/review_followups.py k               # Monte Carlo SE of primary p; S6 strata under five seeds
+  python scripts/review_followups.py l               # Marquette: long cycles vs each woman's own median (missed onsets?)
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -450,10 +451,33 @@ def block_k(c, seeds=(17, 101, 202, 303, 20261204), B=B_MAIN):
     return res
 
 
+# ── l ──────────────────────────────────────────────────────────────────────────
+def block_l(_c=None):
+    """Marquette: are there recorded cycles that look like two cycles merged by a missed onset?
+    Ratio of each cycle length to the median of the same woman's other cycles; with the
+    estimated ovulation day and luteal length where charted. A merged cycle would sit near ratio 2."""
+    d = pd.read_csv(COHORTS["marquette"][0], encoding="utf-8-sig")
+    for col in ("LengthofCycle", "EstimatedDayofOvulation", "LengthofLutealPhase"):
+        d[col] = pd.to_numeric(d[col].astype(str).str.strip().replace("", np.nan), errors="coerce")
+    g = d.groupby("ClientID", sort=False)["LengthofCycle"]
+    d["med_other"] = g.transform(lambda s: [float(np.median(np.delete(s.values, i))) for i in range(len(s))])
+    d["ratio"] = d["LengthofCycle"] / d["med_other"]
+    med = g.median()
+    top = d.sort_values("ratio", ascending=False).head(7)
+    return dict(
+        n_cycles=int(len(d)), max_ratio=r4(d["ratio"].max(), 2),
+        n_ratio_ge={str(k): int((d["ratio"] >= k).sum()) for k in (1.4, 1.5, 1.6, 1.7, 1.8)},
+        n_women_median_le_27=int((med <= 27).sum()),
+        note="a doubled cycle fits the archive's 18-54-day range only for women with median length <= 27",
+        top=[dict(woman=str(r.ClientID), cycle=int(r.CycleNumber), L=int(r.LengthofCycle), median_other=float(r.med_other),
+                  ratio=r4(r.ratio, 2), ovulation_day=None if pd.isna(r.EstimatedDayofOvulation) else int(r.EstimatedDayofOvulation),
+                  luteal=None if pd.isna(r.LengthofLutealPhase) else int(r.LengthofLutealPhase)) for r in top.itertuples()])
+
+
 # ── driver ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("blocks", nargs="*", default=list("abcdefghijk"))
+    ap.add_argument("blocks", nargs="*", default=list("abcdefghijkl"))
     ap.add_argument("--R", type=int, default=400)
     ap.add_argument("--BIN", type=int, default=2000)
     a = ap.parse_args()
@@ -477,6 +501,8 @@ if __name__ == "__main__":
         elif blk in "hi":
             fn, key = {"h": (block_h, "h_long_followup_share"), "i": (block_i, "i_cycles_per_woman")}[blk]
             out[key] = {k: fn(c) for k, c in cohorts.items()}
+        elif blk == "l":
+            out["l_long_cycle_check"] = block_l()
         elif blk == "k":
             out["k_mcse_and_strata_by_seed"] = block_k(cohorts["marquette"])
         elif blk == "j":
