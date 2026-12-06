@@ -83,16 +83,22 @@ Supporting Information.
 
 \medskip
 \textbf{Why a Case Study.}
-The statistical tools are established --- conditional randomisation, exchangeability
-blocks, quadratic-form permutation statistics --- and the manuscript does not claim a
-new method. Its contribution is the careful construction and contrast of scientifically
-distinct conditional nulls for rule-defined pattern counts in clustered longitudinal
-sequences, the finding that the same data give diametrically different answers
-under population-level and within-subject exchangeability, and the validation of the
-procedures by simulation. The lesson transfers to other settings in which deterministic
-rules are applied to recurrent-event sequences (for example, exact inter-seizure or
-inter-episode intervals), and we are not aware of an earlier formal randomisation-based test of the
-halachic rules on empirical data.
+The journal's guidelines welcome case studies that deal with a recent data set of interest
+and consolidate or advance recent methodologic approaches, and they exclude standard
+methodology applied to data with a standard design. Neither the design nor the analysis
+here is standard: the outcome is a vector of integer counts of rule-defined events that
+overlap by construction, computed on clustered sequences of unequal length, and the
+scientific answer depends on which exchangeability null is used. The statistical tools
+are established --- conditional randomisation, exchangeability blocks, quadratic-form
+permutation statistics --- and the manuscript does not claim a new method. It
+consolidates them for this setting: three scientifically distinct nulls are constructed
+and contrasted, their size and power are checked by simulation, and the whole analysis
+is repeated on a second, openly deposited cohort (deposited in 2023). The same data give
+diametrically different answers under population-level and within-subject
+exchangeability. The lesson transfers to other settings in which deterministic rules are
+applied to recurrent-event sequences (for example, exact inter-seizure or inter-episode
+intervals). We are not aware of an earlier within-woman (conditional) randomisation test
+of the halachic rules.
 
 \medskip
 \textbf{Required declarations.}
@@ -145,14 +151,18 @@ article (both in Hebrew) are submitted as supplementary material for review only
 
 \medskip
 \textbf{Data and code availability.}
-All analysis code, the archived source file, the filtered dataset and the script that
-derives it, and the cached Monte Carlo replicates needed to reproduce every number in
-the paper without re-simulation are publicly available at:
+All analysis code, the filtered dataset and the script that derives it from the archived
+source file, and the cached Monte Carlo replicates that allow the reported results to be
+reproduced without re-simulation are publicly available at:\\
 \url{https://github.com/dvirross/VessetVectorTest}.\\
-The original dataset is archived at Marquette University e-Publications (Fehring, 2012;
-licence CC BY-NC-ND 4.0):\\
-\url{https://epublications.marquette.edu/data_nfp/7/}.\\
-A Reproducible Research ZIP will be supplied at the revision stage.
+Both datasets are already published in their original form: the Marquette archive
+(Fehring, 2012; \mbox{CC BY-NC-ND 4.0};
+\url{https://epublications.marquette.edu/data_nfp/7/}) and the Utah deposit (Stanford \&
+Najmabadi, 2023; \mbox{CC BY-NC}; \url{https://doi.org/10.7278/S50d-4gxs-s4hj}). Because both
+licences are non-commercial, the Reproducible Research ZIP to be supplied at revision
+will contain the code, the cached results and download instructions with SHA-256
+checksums, but not the data files themselves; a private copy of both files will be
+provided to the Reproducible Research editors on request.
 
 \medskip
 

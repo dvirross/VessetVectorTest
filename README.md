@@ -202,6 +202,46 @@ pdflatex -interaction=nonstopmode vesset_stat_SI.tex   # SI: run twice, no BibTe
 Known non-fatal warnings: `titlesec` "entered in horizontal mode" (from the run-in
 `\paragraph` format).
 
+## Reproducible Research package (journal submission)
+
+`python scripts/build_rr_zip.py` writes `dist/VessetVectorTest_RR.zip`, the single ZIP uploaded
+at revision ("Data and Software"). It contains this README as `README.txt` and `README.html`,
+the code, the cached results, the notebooks, `run_all.sh`, and a copy of every figure named
+after its number in the article (`figures_by_paper_number/`):
+
+| Article | Generated file (`paper/figures/`) | Article | Generated file |
+|---|---|---|---|
+| Figure 1 | `fig1_cycle_distribution` | Figure 8 | `fig10_power` |
+| Figure 2 | `fig2_consort_flow` | Figure 9 | `figA1_heaping_diagnostic` |
+| Figure 3 | `fig3_null_distributions` | Figure S1 | `fig8_chisq_heatmap` |
+| Figure 4 | `fig4_zscores` | Figure S2 | `figE2_null_distributions` |
+| Figure 5 | `fig6_stratified_comparison` | Figure S3 | `figE5_comparison_z` |
+| Figure 6 | `fig7_dm_nulldist` | Figure S4 | `fig5_cdfs` |
+| Figure 7 | `fig9_joint_3panels` | | |
+
+**Data are not in the ZIP.** Both cohorts are already published in their original form under
+non-commercial licences, so they are not re-hosted by the publisher:
+
+1. Marquette (CC BY-NC-ND 4.0): download the archived CSV from
+   https://epublications.marquette.edu/data_nfp/7/ and save it as `data/RawData.csv`
+   (SHA-256 `9fa76583129db58af44adb21a0612217b207120fb61d478fb343a61291732a89`). Then run
+   `python scripts/filter_raw.py data/RawData.csv data/FilteredData.csv`; the output must have
+   SHA-256 `508ee88efb18bcd29c7ed6f841827377bb8d72a8c7dd38fdeb40cf08691f7811`.
+2. Utah (CC BY-NC): download the deposit from https://doi.org/10.7278/S50d-4gxs-s4hj into
+   `external_replication/data/raw/` (file `CrMcyclelength_share.csv`) and run `python external_replication/scripts/prepare_utah.py`
+   (see `external_replication/README.md`; the source file's SHA-256 is in
+   `external_replication/data/preprocessing.json`).
+
+Both files are also in the public GitHub repository, and a private copy is available to the
+Reproducible Research editors on request. Every reported number can be checked without the data
+against the cached results in `results/` (`summary.json`, `review_followups.json` and the `.npz`
+replicate files), which `run_all.sh` regenerates once the data are in place.
+
+**Tested configuration.** Linux (kernel 6.18, x86-64), Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1,
+pandas 3.1.2 (all pins in `requirements.txt`); step timings are given in the command list above.
+
+**Contact.** Questions, comments and bug reports: Dvir Ross, dvirross@shenkar.ac.il.
+
 ## Citation
 
 If you use this code or data, please cite the manuscript above and the original dataset
