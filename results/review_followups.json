@@ -1521,6 +1521,21 @@
   "seed17_identical_to_cached_npz": true
  },
  "l_long_cycle_check": {
+  "luteal_n": 1420,
+  "luteal_mean": 13.3,
+  "luteal_sd": 2.6,
+  "luteal_ge19_cycles": 42,
+  "luteal_ge19_women": 19,
+  "luteal_ge19_by_woman": {
+   "nfp8324": 8,
+   "nfp8235": 7,
+   "nfp8062": 4,
+   "nfp8032": 2,
+   "nfp8113": 2
+  },
+  "L_eq_ov_plus_luteal": 1407,
+  "n_ov_and_luteal": 1420,
+  "ratio_ge14_and_luteal_ge19": 2,
   "n_cycles": 1554,
   "max_ratio": 1.66,
   "n_ratio_ge": {

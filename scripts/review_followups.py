@@ -464,7 +464,15 @@ def block_l(_c=None):
     d["ratio"] = d["LengthofCycle"] / d["med_other"]
     med = g.median()
     top = d.sort_values("ratio", ascending=False).head(7)
+    lut = d["LengthofLutealPhase"]; ov = d["EstimatedDayofOvulation"]
+    both = lut.notna() & ov.notna()
+    long_lut = d[lut >= 19]
     return dict(
+        luteal_n=int(lut.notna().sum()), luteal_mean=r4(lut.mean(), 1), luteal_sd=r4(lut.std(ddof=1), 1),
+        luteal_ge19_cycles=int(len(long_lut)), luteal_ge19_women=int(long_lut["ClientID"].nunique()),
+        luteal_ge19_by_woman={str(k): int(v) for k, v in long_lut["ClientID"].value_counts().head(5).items()},
+        L_eq_ov_plus_luteal=int((d.loc[both, "LengthofCycle"] == ov[both] + lut[both]).sum()), n_ov_and_luteal=int(both.sum()),
+        ratio_ge14_and_luteal_ge19=int(((d["ratio"] >= 1.4) & (lut >= 19)).sum()),
         n_cycles=int(len(d)), max_ratio=r4(d["ratio"].max(), 2),
         n_ratio_ge={str(k): int((d["ratio"] >= k).sum()) for k in (1.4, 1.5, 1.6, 1.7, 1.8)},
         n_women_median_le_27=int((med <= 27).sum()),

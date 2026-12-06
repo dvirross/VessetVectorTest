@@ -66,7 +66,8 @@ per-woman checks of the within-woman null referred to in Sections~4.2 and 4.6
 (Section~S6), and the exploratory directional and generic ordering statistics under the
 within-woman null referred to in Sections~4.2 and 5.1 (Section~S7), and the
 heterogeneity-only benchmark and independent re-implementation referred to in Sections~1, 3.6
-and 5.2 (Section~S8). The pairwise analysis is
+and 5.2 (Section~S8), and the check of long recorded cycles for missed onsets referred
+to in Section~5.7 (Section~S9). The pairwise analysis is
 secondary to the null-model comparison and does not bear on the primary question of
 whether within-woman ordering produces excess rule-defined events. Notation follows the
 main article; all computations are produced by \texttt{scripts/postprocess.py} and the
@@ -1013,5 +1014,33 @@ $\HW$: main pipeline / independent & $2.97$ ($.115$) / $2.98$ ($.115$) & $1.22$ 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Long Recorded Cycles in the Marquette Data}
+\label{sec:si-longcycles}
+
+The Marquette archive has no dates, so a missed onset (an uncharted menses between two
+charted ones) would appear as one recorded cycle about twice as long as the woman's usual
+length. Each recorded cycle was therefore compared with the median of the same woman's
+other cycles (\nolinkurl{scripts/review_followups.py}, block l). The largest ratio is
+1.66; 7 cycles in 6 women reach 1.4, 3 reach 1.5 and none reaches 1.7.
+
+The charted estimated day of ovulation and length of the luteal phase give a second check,
+because a missed onset would produce an implausibly long luteal phase. The luteal phase is
+recorded for 1,420 cycles (mean 13.3 days, SD 2.6), and in 1,407 of them the cycle length
+equals the day of ovulation plus the luteal length. Of the seven cycles with a ratio of at
+least 1.4, two have a luteal phase of 19 days or more: 41 days in a 51-day cycle (woman
+nfp8324) and 32 days in a 49-day cycle (nfp8322). Three show late ovulation (day 20--29)
+with a luteal phase of 13--18 days, and two have no charted ovulation. In nfp8324 the luteal
+phase is 20 days or more in 8 of her 11 charted cycles, with ovulation on day 9--12, a
+pattern more consistent with early marking of the peak day than with missed onsets. In
+the whole sample, 42 cycles in 19 women have a luteal phase of 19 days or more.
+
+The check has limited reach. A doubled cycle stays within the archive's 18--54-day range
+only for women whose median length is at most 27 days (39 of 118); for the others it would
+exceed 54 days and would not appear in the archive, and whether such cycles were removed
+before archiving is not documented. A woman who stopped charting and resumed with
+continued numbering leaves no long cycle at all. The check thus finds no sign of merged
+cycles where they could be seen, but it cannot show that none exist. It was carried out
+after the primary results were known.
 
 \end{document}

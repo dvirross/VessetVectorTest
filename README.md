@@ -55,7 +55,7 @@ VessetVectorTest/
 │   ├── rerun_nulls.py           B = 50,000 replicates under H_G, H_iid, H_W (seed 17) -> results/null_replicates.npz
 │   ├── sim_validation.py        size calibration, power vs alternatives, truncation -> results/sim_validation.npz
 │   ├── postprocess.py           the main reported statistics -> results/summary.json (with a provenance block)
-│   ├── review_followups.py      review follow-ups (blocks a-j) -> results/review_followups.json
+│   ├── review_followups.py      review follow-ups (blocks a-l; l = long-cycle check, SI S9) -> results/review_followups.json
 │   ├── test_nulls.py            assertion checks: null generators, p/Holm/D_M helpers, rerun_nulls loop vs cache
 │   ├── provenance.py            -> results/provenance.json (SHA-256 of every result file, data hash, commit, versions)
 │   └── build_notebook.py        generates notebooks/analysis.ipynb
@@ -65,7 +65,7 @@ VessetVectorTest/
 │                                (fig2: paper/figures/gen_consort_flow.py); sections 5b-5d cover SI S6, S7 and S8
 ├── paper/
 │   ├── vesset_stat.tex          manuscript (LaTeX, author-year references)
-│   ├── vesset_stat_SI.tex       Supporting Information (Sections S1–S8; compile separately)
+│   ├── vesset_stat_SI.tex       Supporting Information (Sections S1–S9; compile separately)
 │   ├── references.bib
 │   ├── cover_letter.tex
 │   ├── supplementary_for_review/  PhD dissertation (2022) and B.D.D. article (2026; accepted 2021), Hebrew; for review only
